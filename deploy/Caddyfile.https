@@ -1,0 +1,40 @@
+# https for a real domain (compose profile "https"). Caddy gets and renews the certificate itself.
+{
+	# no admin API: nothing inside the container can reconfigure Caddy (restart the container to apply changes)
+	admin off
+}
+
+{$DOMAIN} {
+	# Caddy's default list plus the 3D character models (about 1 MB each, about a third of that compressed)
+	encode zstd gzip {
+		match {
+			header Content-Type text/*
+			header Content-Type application/json*
+			header Content-Type application/javascript*
+			header Content-Type application/xhtml+xml*
+			header Content-Type application/manifest+json*
+			header Content-Type image/svg+xml*
+			header Content-Type model/gltf-binary*
+			header Content-Type model/gltf+json*
+		}
+	}
+
+	# Static files come straight from adapter-node's file server, before the game's hooks run, so they carry none of
+	# the game's headers (INFRA-13). Defaults only ("?"): whatever the game itself sends always wins. Same values as
+	# src/hooks.server.ts; the reasons are in deploy/Caddyfile.
+	header {
+		?Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		?X-Content-Type-Options "nosniff"
+		?X-Frame-Options "DENY"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		?Cache-Control "no-cache"
+		-Server
+		defer
+	}
+	header /service-worker.js {
+		Cache-Control "no-cache"
+		defer
+	}
+
+	reverse_proxy japa:3000
+}

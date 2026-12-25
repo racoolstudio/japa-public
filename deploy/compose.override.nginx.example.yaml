@@ -1,0 +1,28 @@
+# Japa behind an nginx you already run (docs/HOSTING.md, "Behind an nginx you already run").
+# Copy it next to compose.yaml as compose.override.yaml (deploys never overwrite that file):
+#   cp deploy/compose.override.nginx.example.yaml compose.override.yaml
+# and put these two lines in .env next to it:
+#   JAPA_XFF_DEPTH=2                       nginx adds one more X-Forwarded-For hop
+#   JAPA_TRUSTED_PROXIES=<nginx's IP>/32   nginx's own address on the shared network, never the whole subnet:
+#                                          any other container on that network could otherwise choose the visitor
+#                                          IP the game rate-limits by (INFRA-4). Give nginx a fixed address there.
+services:
+  web:
+    # the name nginx's site file proxies to (deploy/nginx-site.conf.example)
+    container_name: japa-web
+    # no published port at all: only nginx, over the shared network, reaches Caddy
+    ports: !reset []
+    networks: [default, edge]
+
+networks:
+  # Best: a small network that only nginx and Japa's Caddy share, declared in nginx's own compose file with a fixed
+  # address for nginx, so a recreated nginx rejoins it by itself (a `docker network connect` is lost on recreate):
+  #   once:               docker network create --subnet 172.30.50.0/29 japa-edge
+  #   nginx's compose:    networks: { japa-edge: { external: true } }
+  #   its nginx service:  networks: { japa-edge: { ipv4_address: 172.30.50.2 } }   (plus the networks it had)
+  #   Japa's .env:        JAPA_TRUSTED_PROXIES=172.30.50.2/32
+  # Joining nginx's existing network instead also works (name: <that network>), but it puts Caddy next to every
+  # other container there, and then only the /32 above keeps them from choosing visitor IPs.
+  edge:
+    external: true
+    name: japa-edge

@@ -1,0 +1,2 @@
+Models in this folder are from Kenney (kenney.nl), licensed CC0 1.0 Universal (public domain).
+Kits: City Kit Commercial 2.1, City Kit Suburban 2.0, Nature Kit 1.0, Car Kit 3.1, Pirate Kit 2.1.

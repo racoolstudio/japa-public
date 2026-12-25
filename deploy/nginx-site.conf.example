@@ -1,0 +1,130 @@
+# Japa behind an existing nginx (docs/HOSTING.md, "Behind an nginx you already run").
+# Replace japa.example.com with your name (e.g. 203-0-113-10.sslip.io). nginx must share a Docker network
+# with the japa-web container (deploy/compose.override.nginx.example.yaml). Delete this file and reload nginx to take
+# Japa offline; the other sites on this nginx do not depend on it.
+#
+# Logs: nginx writes every request to the container's log. Rotate the Docker logs (docs/HOSTING.md, "Logs and disk")
+# or a flood of requests sent straight to the server's IP fills the disk.
+
+server {
+    listen 80;
+    server_name japa.example.com;
+    server_tokens off;
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# Add this block only after the certificate exists (nginx -t fails on a missing file).
+server {
+    listen 443 ssl http2;
+    server_name japa.example.com;
+    ssl_certificate /etc/nginx/conf.d/japa-le/live/japa.example.com/fullchain.pem;
+    ssl_certificate_key /etc/nginx/conf.d/japa-le/live/japa.example.com/privkey.pem;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+    # match the other sites on port 443 (ssl_prefer_server_ciphers, protocols): when sites on one port disagree,
+    # TLS 1.3 handshakes that need a retry fail with "bad cipher" (Cloudflare shows 525)
+    ssl_prefer_server_ciphers on;
+    server_tokens off;
+    # a coarse ceiling; the game itself refuses any body over 64 KB with 413 (src/hooks.server.ts), and the adapter
+    # stops everything over JAPA_BODY_LIMIT (520K, compose.yaml). Only the voice-note upload below may send more.
+    client_max_body_size 128k;
+    # HSTS on nginx's own answers too (errors, the 413 above); the game and Caddy send the same value on theirs
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Place chats (docs/PLACE-CHAT-SPEC.md §8.3): voice-note bytes never touch nginx's disk, and no place-chat request is
+    # written to the access log (the URLs carry note ids; who listened where is not ours to keep). Without these blocks
+    # nginx writes any request body over its 8 to 16 KB buffer to client_body_temp, and any response part beyond its
+    # proxy buffers to proxy_temp (up to 1 GB), unencrypted: upload bytes and decrypted audio would land on disk.
+    # Each block repeats location /'s proxy lines: a location inherits nothing from a sibling location. Keep them in
+    # step with location / when that changes. They go before location / (a ^~ prefix match wins over it either way).
+    location ^~ /api/place/voice/upload/ {
+        client_max_body_size 520k;
+        client_body_buffer_size 528k;   # bigger than the largest body: it stays in memory, never a temp file
+        proxy_request_buffering on;     # nginx reads the whole body first, so the game always gets a Content-Length
+                                        # (the 411 rule never hits a real browser) and slow senders stay at nginx
+        proxy_buffering off;
+        proxy_max_temp_file_size 0;
+        access_log off;
+        resolver 127.0.0.11 valid=30s ipv6=off;
+        set $japa http://japa-web:3000;
+        proxy_pass $japa;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_hide_header Strict-Transport-Security;
+    }
+    location ^~ /api/place/voice/ {
+        proxy_buffering off;            # decrypted audio streams through, never spooled to proxy_temp
+        proxy_max_temp_file_size 0;
+        access_log off;
+        resolver 127.0.0.11 valid=30s ipv6=off;
+        set $japa http://japa-web:3000;
+        proxy_pass $japa;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_hide_header Strict-Transport-Security;
+    }
+    location ^~ /api/place/ {
+        proxy_buffering off;            # a thread page (~50 KB of words, captions, looks) streams through, never to proxy_temp
+        proxy_max_temp_file_size 0;
+        access_log off;
+        resolver 127.0.0.11 valid=30s ipv6=off;
+        set $japa http://japa-web:3000;
+        proxy_pass $japa;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_hide_header Strict-Transport-Security;
+    }
+    # the moderator's evidence player and export: held copies of reported notes, decrypted on the way out
+    location ^~ /admin/place/hold/ {
+        proxy_buffering off;
+        proxy_max_temp_file_size 0;
+        access_log off;
+        resolver 127.0.0.11 valid=30s ipv6=off;
+        set $japa http://japa-web:3000;
+        proxy_pass $japa;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_hide_header Strict-Transport-Security;
+    }
+
+    location / {
+        # never spool a response to proxy_temp on disk: /play/chat?c=here (its page and __data.json) and /admin/place
+        # carry place-chat words, which must not outlive 24 h anywhere (PLACE-CHAT-SPEC §6.4). Memory buffers still apply.
+        proxy_max_temp_file_size 0;
+        # resolve at request time: nginx still starts (and the other sites keep working) when Japa is down
+        resolver 127.0.0.11 valid=30s ipv6=off;
+        set $japa http://japa-web:3000;
+        proxy_pass $japa;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # nginx is the first hop from the internet: replace whatever the client claimed instead of appending to it
+        # (behind Cloudflare, take $remote_addr from CF-Connecting-IP with set_real_ip_from + real_ip_header first)
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        # the upstream (Caddy) already sends HSTS; hide its copy so the add_header above is the only one
+        proxy_hide_header Strict-Transport-Security;
+    }
+}

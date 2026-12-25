@@ -1,0 +1,57 @@
+# Plain http: on the home network (compose publishes this port as JAPA_PORT, default 3000), or behind another proxy
+# that ends https (nginx in docs/HOSTING.md). Caddy adds X-Forwarded-Proto/Host/For, which the game reads to know its
+# address and the visitor's IP.
+{
+	# no admin API: nothing inside the container can reconfigure Caddy (restart the container to apply changes)
+	admin off
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
+:3000 {
+	# Caddy's default list plus the 3D character models (about 1 MB each, about a third of that compressed)
+	encode zstd gzip {
+		match {
+			header Content-Type text/*
+			header Content-Type application/json*
+			header Content-Type application/javascript*
+			header Content-Type application/xhtml+xml*
+			header Content-Type application/manifest+json*
+			header Content-Type image/svg+xml*
+			header Content-Type model/gltf-binary*
+			header Content-Type model/gltf+json*
+		}
+	}
+
+	# Static files (icons, models, offline.html, service-worker.js, robots.txt, /_app/version.json) come straight from
+	# adapter-node's file server, before the game's hooks run, so they carry none of the game's headers (INFRA-13).
+	# These are defaults ("?" = only when the response has none): whatever the game itself sends always wins.
+	header {
+		?X-Content-Type-Options "nosniff"
+		?X-Frame-Options "DENY"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		# nothing without a cache policy of its own is kept by a shared cache (Cloudflare) or goes stale after a
+		# deploy; browsers re-check with the ETag, a cheap 304. Hashed /_app/immutable files keep their 1-year policy.
+		?Cache-Control "no-cache"
+		-Server
+		defer
+	}
+	# a new build reaches players at once (GAP6-2): browsers and Cloudflare always re-check the service worker
+	header /service-worker.js {
+		Cache-Control "no-cache"
+		defer
+	}
+	# HSTS on the static files too, when the visitor came over https (the proxy in front says so; over plain http
+	# browsers ignore it anyway). Same value as the game's own (src/hooks.server.ts).
+	@https header X-Forwarded-Proto https
+	header @https {
+		?Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		defer
+	}
+
+	# Never add request_buffers or response_buffers here: place-chat voice notes must stream through without being
+	# buffered (docs/PLACE-CHAT-SPEC.md §6.4). Caddy streams both ways by default, and the encode block above does not
+	# match audio/*, so voice notes are never compressed or copied to a temporary file.
+	reverse_proxy japa:3000
+}

@@ -1,0 +1,2132 @@
+{
+ "anchor": {
+  "f": "head_anchor_f",
+  "m": "head_anchor_m"
+ },
+ "beards": {
+  "full": [
+   "beard_full"
+  ],
+  "goatee": [
+   "beard_goatee"
+  ],
+  "moustache": [
+   "beard_moustache"
+  ],
+  "none": [],
+  "stubble": [
+   "beard_stubble"
+  ]
+ },
+ "body": {
+  "f": "body_f",
+  "m": "body_m"
+ },
+ "bodyKind": "bitmoji",
+ "bottoms": {
+  "iro": {
+   "f": "bottom_iro_f"
+  },
+  "jeans": {
+   "f": "bottom_jeans_f",
+   "m": "bottom_jeans_m"
+  },
+  "joggers": {
+   "f": "bottom_joggers_f",
+   "m": "bottom_joggers_m"
+  },
+  "shorts": {
+   "f": "bottom_shorts_f",
+   "m": "bottom_shorts_m"
+  },
+  "skirt": {
+   "f": "bottom_skirt_f"
+  },
+  "trousers": {
+   "f": "bottom_trousers_f",
+   "m": "bottom_trousers_m"
+  }
+ },
+ "bytes": {
+  "f": 1523732,
+  "head": 776552,
+  "m": 1258104,
+  "maps": 191474
+ },
+ "clips": {
+  "browse": 3.0,
+  "carry": 2.0,
+  "carryWalk": 1.0,
+  "cheer": 2.0,
+  "cook": 2.0,
+  "dance": 2.0,
+  "handOver": 1.2,
+  "idle": 3.0,
+  "khutbah": 6.0,
+  "lift": 2.0,
+  "praise": 4.0,
+  "pray": 4.0,
+  "readSeated": 4.0,
+  "ride": 1.0,
+  "run": 0.6667,
+  "salah": 10.0,
+  "salahSit": 4.0,
+  "shiver": 1.0,
+  "sing": 2.0,
+  "sit": 2.0,
+  "sitEat": 2.0,
+  "sitType": 2.0,
+  "sleep": 4.0,
+  "talk": 3.0,
+  "wake": 1.6,
+  "walk": 1.0,
+  "wave": 2.0,
+  "write": 3.0
+ },
+ "face": {
+  "brows": {
+   "arched": "brows_arched",
+   "bold": "brows_bold",
+   "soft": "brows_soft"
+  },
+  "eyeballs": "eyes",
+  "eyes": {
+   "almond": "eyes_almond",
+   "almond_f": "eyes_almond_f",
+   "round": "eyes_round",
+   "round_f": "eyes_round_f",
+   "sleepy": "eyes_sleepy",
+   "sleepy_f": "eyes_sleepy_f"
+  },
+  "mouths": {
+   "grin": "mouth_grin",
+   "neutral": "mouth_neutral",
+   "smile": "mouth_smile",
+   "smirk": "mouth_smirk"
+  }
+ },
+ "figureTris": {
+  "budget": 9600,
+  "heaviest": {
+   "f": {
+    "look": "jersey+skirt+jordans+curls+none+round+beads",
+    "tris": 10805
+   },
+   "m": {
+    "look": "jersey+shorts+jordans+curls+full+round+beads",
+    "tris": 10672
+   }
+  },
+  "named": {
+   "f": 9784,
+   "m": 10025
+  },
+  "worst": {
+   "f": {
+    "look": "puffer+joggers+boots+curls+none+round",
+    "tris": 9784
+   },
+   "m": {
+    "look": "puffer+joggers+boots+curls+full+round",
+    "tris": 10025
+   }
+  },
+  "wrapped": {
+   "f": {
+    "look": "jersey+joggers+boots+khimar+square",
+    "tris": 9481
+   },
+   "m": {
+    "look": "agbada+joggers+boots+khimar+square",
+    "tris": 8917
+   }
+  }
+ },
+ "files": {
+  "f": "people-f.glb",
+  "head": "people-head.glb",
+  "m": "people-m.glb"
+ },
+ "glasses": {
+  "noGlasses": [],
+  "round": [
+   "glasses_round"
+  ],
+  "shades": [
+   "glasses_shades"
+  ],
+  "square": [
+   "glasses_square"
+  ]
+ },
+ "glassesWrap": {
+  "noGlasses": [],
+  "round": [
+   "glasses_round_wrap"
+  ],
+  "shades": [
+   "glasses_shades_wrap"
+  ],
+  "square": [
+   "glasses_square_wrap"
+  ]
+ },
+ "grip": {
+  "L": [
+   0.029,
+   0.067,
+   -0.0204
+  ],
+  "R": [
+   -0.029,
+   0.067,
+   -0.0204
+  ],
+  "both": [
+   -0.0,
+   -0.3038,
+   0.3383
+  ]
+ },
+ "hair": {
+  "afro": {
+   "full": [
+    "hair_afro_full"
+   ],
+   "hatted": [
+    "hair_afro_cap"
+   ]
+  },
+  "bald": {
+   "full": [],
+   "hatted": []
+  },
+  "braids": {
+   "full": [
+    "hair_braids"
+   ],
+   "hatted": [
+    "hair_braids_hatted"
+   ]
+  },
+  "bun": {
+   "full": [
+    "hair_slick",
+    "hair_bun_top"
+   ],
+   "hatted": [
+    "hair_slick"
+   ]
+  },
+  "cornrows": {
+   "full": [
+    "hair_cornrows"
+   ],
+   "hatted": [
+    "hair_lowcut"
+   ]
+  },
+  "curls": {
+   "full": [
+    "hair_curls_full"
+   ],
+   "hats": {
+    "beanie": [
+     "hair_curls_h_beanie"
+    ],
+    "board": [
+     "hair_curls_h_board"
+    ],
+    "bucket": [
+     "hair_curls_h_bucket"
+    ],
+    "cap": [
+     "hair_curls_h_cap"
+    ],
+    "crown": [
+     "hair_curls_h_crown"
+    ],
+    "fila": [
+     "hair_curls_h_fila"
+    ]
+   },
+   "hatted": [
+    "hair_curls_h_all"
+   ]
+  },
+  "durag": {
+   "full": [
+    "hair_durag"
+   ],
+   "hatted": [
+    "hair_durag"
+   ]
+  },
+  "fade": {
+   "full": [
+    "hair_fade"
+   ],
+   "hatted": [
+    "hair_fade"
+   ]
+  },
+  "gele": {
+   "full": [
+    "hair_gele"
+   ],
+   "hatted": [
+    "hair_lowcut"
+   ]
+  },
+  "locs": {
+   "full": [
+    "hair_locs"
+   ],
+   "hatted": [
+    "hair_locs_hatted"
+   ]
+  },
+  "long": {
+   "full": [
+    "hair_long"
+   ],
+   "hatted": [
+    "hair_long_hatted"
+   ]
+  },
+  "lowcut": {
+   "full": [
+    "hair_lowcut"
+   ],
+   "hatted": [
+    "hair_lowcut"
+   ]
+  },
+  "ponytail": {
+   "full": [
+    "hair_slick",
+    "hair_ponytail"
+   ],
+   "hatted": [
+    "hair_slick",
+    "hair_ponytail_low"
+   ]
+  },
+  "puff": {
+   "full": [
+    "hair_slick",
+    "hair_puff_top"
+   ],
+   "hatted": [
+    "hair_slick"
+   ]
+  },
+  "waves": {
+   "full": [
+    "hair_waves"
+   ],
+   "hatted": [
+    "hair_lowcut"
+   ]
+  }
+ },
+ "hats": {
+  "beanie": [
+   "hat_beanie"
+  ],
+  "board": [
+   "hat_board"
+  ],
+  "bucket": [
+   "hat_bucket"
+  ],
+  "cap": [
+   "hat_cap"
+  ],
+  "crown": [
+   "hat_crown"
+  ],
+  "fila": [
+   "hat_fila"
+  ]
+ },
+ "headScale": 1.28,
+ "height": {
+  "f": 1.6,
+  "m": 1.68
+ },
+ "hides": {
+  "agbada": [
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "pelvis",
+   "thigh_up",
+   "thigh_low"
+  ],
+  "blazer": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "forearm"
+  ],
+  "boots": [
+   "foot"
+  ],
+  "buba": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up"
+  ],
+  "designer": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "forearm"
+  ],
+  "dress": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "pelvis",
+   "thigh_up"
+  ],
+  "gown": [
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "pelvis",
+   "thigh_up",
+   "thigh_low"
+  ],
+  "gucchi": [
+   "torso_up",
+   "torso_low",
+   "arm_top"
+  ],
+  "heels": [],
+  "hoodie": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "forearm"
+  ],
+  "iro": [
+   "pelvis",
+   "thigh_up",
+   "thigh_low"
+  ],
+  "jeans": [
+   "pelvis",
+   "thigh_up",
+   "thigh_low",
+   "shin"
+  ],
+  "jersey": [
+   "torso_low",
+   "arm_top"
+  ],
+  "joggers": [
+   "pelvis",
+   "thigh_up",
+   "thigh_low",
+   "shin"
+  ],
+  "jordans": [
+   "foot"
+  ],
+  "loafers": [
+   "foot"
+  ],
+  "polo": [
+   "torso_up",
+   "torso_low",
+   "arm_top"
+  ],
+  "puffer": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "forearm",
+   "pelvis"
+  ],
+  "senator": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "forearm",
+   "pelvis",
+   "thigh_up",
+   "thigh_low"
+  ],
+  "shirtTie": [
+   "torso_up",
+   "torso_low",
+   "arm_top",
+   "arm_up",
+   "forearm"
+  ],
+  "shorts": [
+   "pelvis",
+   "thigh_up"
+  ],
+  "singlet": [
+   "torso_low"
+  ],
+  "skirt": [
+   "pelvis",
+   "thigh_up"
+  ],
+  "slides": [],
+  "sneakers": [
+   "foot"
+  ],
+  "tee": [
+   "torso_up",
+   "torso_low",
+   "arm_top"
+  ],
+  "trousers": [
+   "pelvis",
+   "thigh_up",
+   "thigh_low",
+   "shin"
+  ]
+ },
+ "jewelry": {
+  "beads": {
+   "f": "jewel_beads_f",
+   "m": "jewel_beads_m"
+  },
+  "chain": {
+   "f": "jewel_chain_f",
+   "m": "jewel_chain_m"
+  },
+  "earrings": {
+   "head": "jewel_earrings"
+  },
+  "rolex": {
+   "f": "jewel_rolex_f",
+   "m": "jewel_rolex_m"
+  }
+ },
+ "lie": {
+  "feet": 1.0207,
+  "head": -0.7284,
+  "y": 0.1667
+ },
+ "lift": {
+  "f": {
+   "boots": 0.0368,
+   "heels": 0.0388,
+   "jordans": 0.0436,
+   "loafers": 0.0264,
+   "slides": 0.0198,
+   "sneakers": 0.0303
+  },
+  "m": {
+   "boots": 0.0409,
+   "jordans": 0.0406,
+   "loafers": 0.0354,
+   "slides": 0.0198,
+   "sneakers": 0.0431
+  }
+ },
+ "poseKeys": {
+  "cross": {
+   "readSeated": [
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "hijab_f_pray_0": {
+   "pray": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     1.0
+    ]
+   ]
+  },
+  "hijab_f_salah_0": {
+   "salah": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.25,
+     1.0
+    ],
+    [
+     1.375,
+     0.8
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     9.75,
+     0.0
+    ],
+    [
+     9.875,
+     0.8
+    ],
+    [
+     10.0,
+     1.0
+    ]
+   ]
+  },
+  "hijab_f_salah_1": {
+   "salah": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.375,
+     0.0
+    ],
+    [
+     5.5,
+     0.8
+    ],
+    [
+     5.625,
+     1.0
+    ],
+    [
+     6.5,
+     1.0
+    ],
+    [
+     6.625,
+     0.8
+    ],
+    [
+     6.75,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     8.125,
+     0.8
+    ],
+    [
+     8.25,
+     1.0
+    ],
+    [
+     8.875,
+     1.0
+    ],
+    [
+     9.0,
+     0.8
+    ],
+    [
+     9.125,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ]
+   ]
+  },
+  "hijab_m_pray_0": {
+   "pray": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     1.0
+    ]
+   ]
+  },
+  "julus": {
+   "salah": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.45,
+     0.0
+    ],
+    [
+     6.5,
+     0.02
+    ],
+    [
+     6.55,
+     0.074
+    ],
+    [
+     6.6,
+     0.156
+    ],
+    [
+     6.65,
+     0.259
+    ],
+    [
+     6.85,
+     0.741
+    ],
+    [
+     6.9,
+     0.844
+    ],
+    [
+     6.95,
+     0.926
+    ],
+    [
+     7.0,
+     0.98
+    ],
+    [
+     7.05,
+     1.0
+    ],
+    [
+     7.6,
+     1.0
+    ],
+    [
+     7.65,
+     0.98
+    ],
+    [
+     7.7,
+     0.926
+    ],
+    [
+     7.75,
+     0.844
+    ],
+    [
+     7.8,
+     0.741
+    ],
+    [
+     8.0,
+     0.259
+    ],
+    [
+     8.05,
+     0.156
+    ],
+    [
+     8.1,
+     0.074
+    ],
+    [
+     8.15,
+     0.02
+    ],
+    [
+     8.2,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ]
+   ],
+   "salahSit": [
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "khimar_f_pray_0": {
+   "pray": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     1.0
+    ]
+   ]
+  },
+  "khimar_f_salah_0": {
+   "salah": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.25,
+     1.0
+    ],
+    [
+     1.375,
+     0.8
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     9.75,
+     0.0
+    ],
+    [
+     9.875,
+     0.8
+    ],
+    [
+     10.0,
+     1.0
+    ]
+   ]
+  },
+  "khimar_f_salah_1": {
+   "salah": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.375,
+     0.0
+    ],
+    [
+     5.5,
+     0.8
+    ],
+    [
+     5.625,
+     1.0
+    ],
+    [
+     6.5,
+     1.0
+    ],
+    [
+     6.625,
+     0.8
+    ],
+    [
+     6.75,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     8.125,
+     0.8
+    ],
+    [
+     8.25,
+     1.0
+    ],
+    [
+     8.875,
+     1.0
+    ],
+    [
+     9.0,
+     0.8
+    ],
+    [
+     9.125,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ]
+   ]
+  },
+  "khimar_m_pray_0": {
+   "pray": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     1.0
+    ]
+   ]
+  },
+  "khimar_m_salah_0": {
+   "salah": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.25,
+     1.0
+    ],
+    [
+     1.375,
+     0.8
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     9.75,
+     0.0
+    ],
+    [
+     9.875,
+     0.8
+    ],
+    [
+     10.0,
+     1.0
+    ]
+   ]
+  },
+  "sujud": {
+   "salah": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.95,
+     0.0
+    ],
+    [
+     5.0,
+     0.017
+    ],
+    [
+     5.05,
+     0.064
+    ],
+    [
+     5.1,
+     0.135
+    ],
+    [
+     5.15,
+     0.226
+    ],
+    [
+     5.25,
+     0.442
+    ],
+    [
+     5.35,
+     0.67
+    ],
+    [
+     5.4,
+     0.774
+    ],
+    [
+     5.45,
+     0.865
+    ],
+    [
+     5.5,
+     0.936
+    ],
+    [
+     5.55,
+     0.983
+    ],
+    [
+     5.6,
+     1.0
+    ],
+    [
+     6.45,
+     1.0
+    ],
+    [
+     6.5,
+     0.98
+    ],
+    [
+     6.55,
+     0.926
+    ],
+    [
+     6.6,
+     0.844
+    ],
+    [
+     6.65,
+     0.741
+    ],
+    [
+     6.85,
+     0.259
+    ],
+    [
+     6.9,
+     0.156
+    ],
+    [
+     6.95,
+     0.074
+    ],
+    [
+     7.0,
+     0.02
+    ],
+    [
+     7.05,
+     0.0
+    ],
+    [
+     7.6,
+     0.0
+    ],
+    [
+     7.65,
+     0.02
+    ],
+    [
+     7.7,
+     0.074
+    ],
+    [
+     7.75,
+     0.156
+    ],
+    [
+     7.8,
+     0.259
+    ],
+    [
+     8.0,
+     0.741
+    ],
+    [
+     8.05,
+     0.844
+    ],
+    [
+     8.1,
+     0.926
+    ],
+    [
+     8.15,
+     0.98
+    ],
+    [
+     8.2,
+     1.0
+    ],
+    [
+     8.85,
+     1.0
+    ],
+    [
+     8.9,
+     0.945
+    ],
+    [
+     8.95,
+     0.802
+    ],
+    [
+     9.0,
+     0.606
+    ],
+    [
+     9.05,
+     0.394
+    ],
+    [
+     9.1,
+     0.198
+    ],
+    [
+     9.15,
+     0.055
+    ],
+    [
+     9.2,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "poses": {
+  "f": {
+   "grip": {
+    "L": [
+     0.03,
+     0.0608,
+     -0.0153
+    ],
+    "R": [
+     -0.03,
+     0.0608,
+     -0.0153
+    ],
+    "both": [
+     -0.0,
+     -0.2915,
+     0.3219
+    ]
+   },
+   "holds": {
+    "board": {
+     "at": [
+      0.026,
+      0.14,
+      -0.0482
+     ],
+     "bone": "Hand_L",
+     "q": [
+      -0.41533,
+      -0.41532,
+      -0.57228,
+      0.57228
+     ],
+     "size": [
+      0.23,
+      0.32,
+      0.012
+     ]
+    },
+    "box": {
+     "at": [
+      -0.0,
+      -0.2915,
+      0.3219
+     ],
+     "bone": "Chest",
+     "q": [
+      0.01619,
+      -0.0,
+      0.0,
+      0.99987
+     ],
+     "size": [
+      0.4,
+      0.28,
+      0.3
+     ]
+    },
+    "cup": {
+     "at": [
+      -0.0541,
+      0.088,
+      -0.0446
+     ],
+     "bone": "Hand_R",
+     "q": [
+      0.00801,
+      -0.39942,
+      -0.91655,
+      0.01838
+     ]
+    },
+    "give": {
+     "at": [
+      -0.022,
+      0.0608,
+      -0.0153
+     ],
+     "bone": "Hand_R",
+     "q": [
+      -0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "kneel": {
+    "hip": 0.4281,
+    "y": 0.0
+   },
+   "lie": {
+    "feet": 0.9637,
+    "head": -0.6984,
+    "y": 0.1662
+   },
+   "ride": {
+    "hands": [
+     0.8651,
+     0.3721
+    ],
+    "y": 0.5115
+   },
+   "seat": {
+    "depth": 0.3132,
+    "y": 0.3489
+   }
+  },
+  "m": {
+   "grip": {
+    "L": [
+     0.029,
+     0.067,
+     -0.0204
+    ],
+    "R": [
+     -0.029,
+     0.067,
+     -0.0204
+    ],
+    "both": [
+     -0.0,
+     -0.3038,
+     0.3383
+    ]
+   },
+   "holds": {
+    "board": {
+     "at": [
+      0.025,
+      0.1502,
+      -0.0549
+     ],
+     "bone": "Hand_L",
+     "q": [
+      -0.41533,
+      -0.41532,
+      -0.57228,
+      0.57228
+     ],
+     "size": [
+      0.23,
+      0.32,
+      0.012
+     ]
+    },
+    "box": {
+     "at": [
+      -0.0,
+      -0.3038,
+      0.3383
+     ],
+     "bone": "Chest",
+     "q": [
+      0.0152,
+      -0.0,
+      0.0,
+      0.99988
+     ],
+     "size": [
+      0.4,
+      0.28,
+      0.3
+     ]
+    },
+    "cup": {
+     "at": [
+      -0.0531,
+      0.0942,
+      -0.0497
+     ],
+     "bone": "Hand_R",
+     "q": [
+      0.00801,
+      -0.39942,
+      -0.91655,
+      0.01838
+     ]
+    },
+    "give": {
+     "at": [
+      -0.021,
+      0.067,
+      -0.0204
+     ],
+     "bone": "Hand_R",
+     "q": [
+      -0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "kneel": {
+    "hip": 0.4583,
+    "y": 0.0
+   },
+   "lie": {
+    "feet": 1.0207,
+    "head": -0.7284,
+    "y": 0.1667
+   },
+   "ride": {
+    "hands": [
+     0.9084,
+     0.3907
+    ],
+    "y": 0.5399
+   },
+   "seat": {
+    "depth": 0.3384,
+    "y": 0.3761
+   }
+  }
+ },
+ "props": {
+  "book": {
+   "f": "prop_book_f",
+   "m": "prop_book_m"
+  }
+ },
+ "regions": [
+  "head",
+  "torso_up",
+  "torso_low",
+  "pelvis",
+  "arm_top",
+  "arm_up",
+  "forearm",
+  "hand",
+  "thigh_up",
+  "thigh_low",
+  "shin",
+  "foot"
+ ],
+ "ride": {
+  "hands": [
+   0.9084,
+   0.3907
+  ],
+  "y": 0.5399
+ },
+ "rig": {
+  "f": "rig_f",
+  "m": "rig_m"
+ },
+ "seat": {
+  "depth": 0.3384,
+  "y": 0.3761
+ },
+ "shoes": {
+  "boots": {
+   "f": "shoes_boots_f",
+   "m": "shoes_boots_m"
+  },
+  "heels": {
+   "f": "shoes_heels_f"
+  },
+  "jordans": {
+   "f": "shoes_jordans_f",
+   "m": "shoes_jordans_m"
+  },
+  "loafers": {
+   "f": "shoes_loafers_f",
+   "m": "shoes_loafers_m"
+  },
+  "slides": {
+   "f": "shoes_slides_f",
+   "m": "shoes_slides_m"
+  },
+  "sneakers": {
+   "f": "shoes_sneakers_f",
+   "m": "shoes_sneakers_m"
+  }
+ },
+ "style": {
+  "bytes": {
+   "cloth-knit.png": 256,
+   "cloth-twill.png": 227,
+   "face-f.png": 64650,
+   "face-m.png": 65842,
+   "hair-braid.png": 642,
+   "hair-coil.png": 11831,
+   "hair-fine.png": 12768,
+   "hair-loc.png": 11295,
+   "hair-strand.png": 6508,
+   "hair-wave.png": 12039,
+   "satin.png": 5416
+  },
+  "cloth": {
+   "edge": [
+    0.45,
+    1.6
+   ],
+   "ramp": "soft"
+  },
+  "eyes": {
+   "iris": "#6a3d22",
+   "iris_rim": "#120a06",
+   "white": "#f4efe9"
+  },
+  "face": {
+   "neutral": 0.6,
+   "note": "rgb / neutral = the multiplier; sheen = clamp((a - 0.5) * 2, 0, 1)",
+   "sheenAlpha": [
+    0.5,
+    0.5
+   ],
+   "size": 512
+  },
+  "faceMap": {
+   "f": "face-f.png",
+   "m": "face-m.png"
+  },
+  "hair": {
+   "mix": [
+    "#3a2a20",
+    0.25
+   ],
+   "rim": [
+    0.0467,
+    0.0365,
+    0.0259
+   ]
+  },
+  "head": {
+   "coverLift": 0.006,
+   "jaw": [
+    [
+     -0.07,
+     0.0
+    ],
+    [
+     -0.135,
+     -0.09
+    ]
+   ],
+   "jawBlend": [
+    -0.03,
+    0.005
+   ],
+   "k": 1.0,
+   "throat": [
+    0.045,
+    0.07,
+    [
+     0.02,
+     -0.02
+    ]
+   ]
+  },
+  "kitRev": "12",
+  "maps": {
+   "braid": {
+    "bump": 2.0,
+    "cavity": 0.45,
+    "file": "hair-braid.png",
+    "period": 0.045,
+    "size": 128,
+    "space": "head"
+   },
+   "coil": {
+    "bump": 2.0,
+    "cavity": 0.45,
+    "file": "hair-coil.png",
+    "period": 0.03,
+    "size": 128,
+    "space": "head"
+   },
+   "fine": {
+    "bump": 2.0,
+    "cavity": 0.45,
+    "file": "hair-fine.png",
+    "period": 0.012,
+    "size": 128,
+    "space": "head"
+   },
+   "knit": {
+    "bump": 0.25,
+    "cavity": 0.0,
+    "file": "cloth-knit.png",
+    "period": 0.02,
+    "size": 128,
+    "space": "uv"
+   },
+   "loc": {
+    "bump": 2.0,
+    "cavity": 0.4,
+    "file": "hair-loc.png",
+    "period": 0.03,
+    "size": 128,
+    "space": "head"
+   },
+   "satin": {
+    "bump": 0.8,
+    "cavity": 0.0,
+    "file": "satin.png",
+    "period": 0.08,
+    "size": 128,
+    "space": "head"
+   },
+   "strand": {
+    "bump": 1.4,
+    "cavity": 0.3,
+    "file": "hair-strand.png",
+    "period": 0.04,
+    "size": 128,
+    "space": "head"
+   },
+   "twill": {
+    "bump": 0.35,
+    "cavity": 0.0,
+    "file": "cloth-twill.png",
+    "period": 0.012,
+    "size": 128,
+    "space": "uv"
+   },
+   "wave": {
+    "bump": 2.0,
+    "cavity": 0.4,
+    "file": "hair-wave.png",
+    "period": 0.05,
+    "size": 128,
+    "space": "head"
+   }
+  },
+  "name": "A",
+  "parts": {
+   "beard_full": "fine",
+   "beard_goatee": "fine",
+   "beard_moustache": "fine",
+   "bottom_jeans_f": "twill",
+   "bottom_jeans_m": "twill",
+   "bottom_joggers_f": "knit",
+   "bottom_joggers_m": "knit",
+   "bottom_shorts_f": "twill",
+   "bottom_shorts_m": "twill",
+   "bottom_trousers_f": "twill",
+   "bottom_trousers_m": "twill",
+   "hair_afro_cap": "coil",
+   "hair_afro_full": "coil",
+   "hair_braids": "braid",
+   "hair_braids_hatted": "braid",
+   "hair_bun_top": "coil",
+   "hair_cornrows": "braid",
+   "hair_curls_full": "coil",
+   "hair_curls_h_all": "coil",
+   "hair_curls_h_beanie": "coil",
+   "hair_curls_h_board": "coil",
+   "hair_curls_h_bucket": "coil",
+   "hair_curls_h_cap": "coil",
+   "hair_curls_h_crown": "coil",
+   "hair_curls_h_fila": "coil",
+   "hair_durag": "satin",
+   "hair_fade": "fine",
+   "hair_locs": "loc",
+   "hair_locs_hatted": "loc",
+   "hair_long": "strand",
+   "hair_long_hatted": "strand",
+   "hair_lowcut": "fine",
+   "hair_ponytail": "strand",
+   "hair_ponytail_low": "strand",
+   "hair_puff_top": "coil",
+   "hair_slick": "fine",
+   "hair_waves": "wave",
+   "top_gucchi_f": "knit",
+   "top_gucchi_m": "knit",
+   "top_hoodie_f": "knit",
+   "top_hoodie_m": "knit",
+   "top_jersey_f": "knit",
+   "top_jersey_m": "knit",
+   "top_polo_f": "knit",
+   "top_polo_m": "knit",
+   "top_singlet_f": "knit",
+   "top_singlet_m": "knit",
+   "top_tee_f": "knit",
+   "top_tee_m": "knit"
+  },
+  "quant": {
+   "head": {
+    "c": [
+     0.0,
+     0.029372,
+     -0.012
+    ],
+    "s": 0.243921
+   }
+  },
+  "skin": {
+   "#3b2314": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.08,
+      0.0434,
+      0.0232
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.995,
+    "rim": [
+     0.108,
+     0.0586,
+     0.0313
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   },
+   "#4a2a14": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.0794,
+      0.042,
+      0.0214
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.9414,
+    "rim": [
+     0.1072,
+     0.0566,
+     0.0289
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   },
+   "#6b3f1d": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.0708,
+      0.0363,
+      0.0177
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.7931,
+    "rim": [
+     0.0955,
+     0.049,
+     0.024
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   },
+   "#8d5524": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.0556,
+      0.0282,
+      0.0128
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.6398,
+    "rim": [
+     0.0751,
+     0.0381,
+     0.0173
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   },
+   "#b97a4b": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.0384,
+      0.0198,
+      0.0097
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.5,
+    "rim": [
+     0.0519,
+     0.0268,
+     0.0131
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   },
+   "#d9a074": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.0436,
+      0.024,
+      0.0129
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.5,
+    "rim": [
+     0.0588,
+     0.0324,
+     0.0174
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   },
+   "#f1c7a1": {
+    "lip": {
+     "mul": 1.06,
+     "rim": [
+      0.0474,
+      0.0289,
+      0.0169
+     ],
+     "sheen": {
+      "color": [
+       0.3,
+       0.2638,
+       0.23
+      ],
+      "hi": 0.7,
+      "lo": 0.3,
+      "shininess": 28
+     },
+     "warm": [
+      1.2,
+      0.95,
+      0.9
+     ]
+    },
+    "paint": 0.5,
+    "rim": [
+     0.0639,
+     0.039,
+     0.0228
+    ],
+    "sheen": {
+     "color": [
+      0.13,
+      0.1044,
+      0.077
+     ],
+     "hi": 0.85,
+     "lo": 0.3,
+     "shininess": 48
+    },
+    "warm": [
+     1.28,
+     0.93,
+     0.82
+    ]
+   }
+  }
+ },
+ "tops": {
+  "agbada": {
+   "m": "top_agbada_m"
+  },
+  "blazer": {
+   "f": "top_blazer_f",
+   "m": "top_blazer_m"
+  },
+  "buba": {
+   "f": "top_buba_f"
+  },
+  "designer": {
+   "f": "top_designer_f",
+   "m": "top_designer_m"
+  },
+  "dress": {
+   "f": "top_dress_f"
+  },
+  "gown": {
+   "f": "top_gown_f",
+   "m": "top_gown_m"
+  },
+  "gucchi": {
+   "f": "top_gucchi_f",
+   "m": "top_gucchi_m"
+  },
+  "hoodie": {
+   "f": "top_hoodie_f",
+   "m": "top_hoodie_m"
+  },
+  "jersey": {
+   "f": "top_jersey_f",
+   "m": "top_jersey_m"
+  },
+  "polo": {
+   "f": "top_polo_f",
+   "m": "top_polo_m"
+  },
+  "puffer": {
+   "f": "top_puffer_f",
+   "m": "top_puffer_m"
+  },
+  "senator": {
+   "f": "top_senator_f",
+   "m": "top_senator_m"
+  },
+  "shirtTie": {
+   "f": "top_shirtTie_f",
+   "m": "top_shirtTie_m"
+  },
+  "singlet": {
+   "f": "top_singlet_f",
+   "m": "top_singlet_m"
+  },
+  "tee": {
+   "f": "top_tee_f",
+   "m": "top_tee_m"
+  }
+ },
+ "tris": {
+  "f": {
+   "body_f": 4842,
+   "bottom_iro_f": 601,
+   "bottom_jeans_f": 616,
+   "bottom_joggers_f": 670,
+   "bottom_shorts_f": 477,
+   "bottom_skirt_f": 491,
+   "bottom_trousers_f": 523,
+   "jewel_beads_f": 364,
+   "jewel_chain_f": 196,
+   "jewel_rolex_f": 168,
+   "prop_book_f": 60,
+   "shoes_boots_f": 543,
+   "shoes_heels_f": 287,
+   "shoes_jordans_f": 614,
+   "shoes_loafers_f": 268,
+   "shoes_slides_f": 316,
+   "shoes_sneakers_f": 372,
+   "top_blazer_f": 753,
+   "top_buba_f": 903,
+   "top_designer_f": 857,
+   "top_dress_f": 954,
+   "top_gown_f": 915,
+   "top_gucchi_f": 1001,
+   "top_hoodie_f": 897,
+   "top_jersey_f": 1529,
+   "top_polo_f": 592,
+   "top_puffer_f": 1623,
+   "top_senator_f": 834,
+   "top_shirtTie_f": 776,
+   "top_singlet_f": 570,
+   "top_tee_f": 679,
+   "wrap_hijab_f": 958,
+   "wrap_khimar_f": 1308
+  },
+  "head": {
+   "beard_full": 471,
+   "beard_goatee": 300,
+   "beard_moustache": 186,
+   "beard_stubble": 298,
+   "brows_arched": 184,
+   "brows_bold": 184,
+   "brows_soft": 184,
+   "eyes": 504,
+   "eyes_almond": 252,
+   "eyes_almond_f": 258,
+   "eyes_round": 252,
+   "eyes_round_f": 258,
+   "eyes_sleepy": 252,
+   "eyes_sleepy_f": 258,
+   "glasses_round": 324,
+   "glasses_round_wrap": 234,
+   "glasses_shades": 298,
+   "glasses_shades_wrap": 208,
+   "glasses_square": 312,
+   "glasses_square_wrap": 244,
+   "hair_afro_cap": 448,
+   "hair_afro_full": 1149,
+   "hair_braids": 1161,
+   "hair_braids_hatted": 1016,
+   "hair_bun_top": 300,
+   "hair_cornrows": 1105,
+   "hair_curls_full": 1899,
+   "hair_curls_h_all": 620,
+   "hair_curls_h_beanie": 769,
+   "hair_curls_h_board": 1099,
+   "hair_curls_h_bucket": 964,
+   "hair_curls_h_cap": 1055,
+   "hair_curls_h_crown": 1097,
+   "hair_curls_h_fila": 1100,
+   "hair_durag": 485,
+   "hair_fade": 510,
+   "hair_gele": 860,
+   "hair_locs": 1169,
+   "hair_locs_hatted": 1027,
+   "hair_long": 1064,
+   "hair_long_hatted": 960,
+   "hair_lowcut": 386,
+   "hair_ponytail": 384,
+   "hair_ponytail_low": 370,
+   "hair_puff_top": 419,
+   "hair_slick": 348,
+   "hair_waves": 498,
+   "hat_beanie": 484,
+   "hat_board": 414,
+   "hat_bucket": 557,
+   "hat_cap": 308,
+   "hat_crown": 538,
+   "hat_fila": 481,
+   "jewel_earrings": 200,
+   "mouth_grin": 170,
+   "mouth_neutral": 170,
+   "mouth_smile": 167,
+   "mouth_smirk": 169
+  },
+  "m": {
+   "body_m": 4730,
+   "bottom_jeans_m": 612,
+   "bottom_joggers_m": 658,
+   "bottom_shorts_m": 483,
+   "bottom_trousers_m": 567,
+   "jewel_beads_m": 378,
+   "jewel_chain_m": 196,
+   "jewel_rolex_m": 170,
+   "prop_book_m": 60,
+   "shoes_boots_m": 545,
+   "shoes_jordans_m": 616,
+   "shoes_loafers_m": 296,
+   "shoes_slides_m": 364,
+   "shoes_sneakers_m": 337,
+   "top_agbada_m": 1045,
+   "top_blazer_m": 735,
+   "top_designer_m": 751,
+   "top_gown_m": 877,
+   "top_gucchi_m": 847,
+   "top_hoodie_m": 890,
+   "top_jersey_m": 994,
+   "top_polo_m": 602,
+   "top_puffer_m": 1482,
+   "top_senator_m": 833,
+   "top_shirtTie_m": 763,
+   "top_singlet_m": 679,
+   "top_tee_m": 682,
+   "wrap_hijab_m": 957,
+   "wrap_khimar_m": 1305
+  },
+  "regions_f": {
+   "arm_top": 66,
+   "arm_up": 48,
+   "foot": 58,
+   "forearm": 282,
+   "hand": 578,
+   "head": 3031,
+   "pelvis": 94,
+   "shin": 240,
+   "thigh_low": 157,
+   "thigh_up": 117,
+   "torso_low": 39,
+   "torso_up": 132
+  },
+  "regions_m": {
+   "arm_top": 48,
+   "arm_up": 41,
+   "foot": 60,
+   "forearm": 363,
+   "hand": 579,
+   "head": 2957,
+   "pelvis": 66,
+   "shin": 205,
+   "thigh_low": 141,
+   "thigh_up": 117,
+   "torso_low": 42,
+   "torso_up": 111
+  }
+ },
+ "units": "metres; the GLBs are in glTF space (Y up, faces +Z)",
+ "uvMetres": 0.32,
+ "uvRange": {
+  "f": 8.0,
+  "head": 4.0,
+  "m": 8.0
+ },
+ "version": 2,
+ "wraps": {
+  "hijab": {
+   "f": "wrap_hijab_f",
+   "m": "wrap_hijab_m"
+  },
+  "khimar": {
+   "f": "wrap_khimar_f",
+   "m": "wrap_khimar_m"
+  }
+ }
+}

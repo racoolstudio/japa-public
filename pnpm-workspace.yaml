@@ -1,0 +1,6 @@
+# pnpm 11+ only runs dependency install scripts listed here (the old package.json "pnpm" field is ignored).
+# better-sqlite3 and @node-rs/argon2 need theirs for the native binaries; esbuild for its platform binary.
+allowBuilds:
+  esbuild: true
+  better-sqlite3: true
+  "@node-rs/argon2": true

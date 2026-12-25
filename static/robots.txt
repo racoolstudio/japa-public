@@ -1,0 +1,18 @@
+# the game, the office and the account tools are not pages to list
+User-agent: *
+Allow: /
+Disallow: /play
+Disallow: /admin
+Disallow: /dev
+Disallow: /api
+Disallow: /auth
+Disallow: /verify
+Disallow: /reset
+Disallow: /logout
+Disallow: /banned
+Disallow: /forgot
+Disallow: /trailer
+Disallow: /login/link
+Disallow: /signup/google
+
+Sitemap: https://japa.example/sitemap.xml

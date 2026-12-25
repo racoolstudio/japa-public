@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#eef2f7" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Japa" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="apple-touch-icon" href="/icon-192.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+		<div id="boot" style="display: none; position: fixed; inset: 0; z-index: 9999; background: #eef2f7; color: #1d2433; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; align-items: center; justify-content: center; text-align: center; padding: 24px">
+			<div>
+				<p style="font-weight: 700; font-size: 1.1rem" id="boot-msg">Still loading… Lagos traffic.</p>
+				<p style="color: #5b6472; font-size: 0.85rem">If you opened this inside Instagram or TikTok, open it in your real browser.</p>
+				<button id="boot-fresh" style="display: none; margin-top: 12px; padding: 10px 16px; border-radius: 999px; border: 0; background: #137d4b; color: #fff; font: inherit; font-weight: 700">Start fresh</button>
+			</div>
+		</div>
+		<!-- runs under the CSP by its nonce (src/lib/server/csp.ts): keep handlers in here, never in on* attributes -->
+		<script nonce="%sveltekit.nonce%">
+			(function () {
+				var b = document.getElementById('boot');
+				document.getElementById('boot-fresh').addEventListener('click', function () { location.href = location.pathname + '?r=' + Date.now(); });
+				setTimeout(function () { if (!document.documentElement.dataset.ready) b.style.display = 'flex'; }, 12000);
+				setTimeout(function () { if (!document.documentElement.dataset.ready) { document.getElementById('boot-fresh').style.display = 'inline-block'; document.getElementById('boot-msg').textContent = 'This is taking too long.'; } }, 35000);
+			})();
+		</script>
+	</body>
+</html>
