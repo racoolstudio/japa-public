@@ -1,0 +1,834 @@
+{
+ "version": 1,
+ "built": "2026-10-15",
+ "note": "Japa audio manifest. AAC in .m4a. loop=true beds should be played with a WebAudio loop (seamless). gain is the suggested default volume multiplier.",
+ "items": [
+  {
+   "id": "car_door",
+   "file": "/audio/sfx/car_door.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.625,
+   "bytes": 6264,
+   "group": "vehicle",
+   "sources": [
+    "o_ggbot_cars"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cash_in",
+   "file": "/audio/sfx/cash_in.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.85,
+   "duration": 1.229,
+   "bytes": 11193,
+   "group": "money",
+   "sources": [
+    "k_rpg",
+    "k_impact",
+    "o_coindrop"
+   ],
+   "note": "ka-ching: drawer latch + bell ring + coin drop, layered"
+  },
+  {
+   "id": "cash_out",
+   "file": "/audio/sfx/cash_out.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.763,
+   "bytes": 7512,
+   "group": "money",
+   "sources": [
+    "k_rpg"
+   ],
+   "note": "coins handled, spending"
+  },
+  {
+   "id": "door_close",
+   "file": "/audio/sfx/door_close.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.639,
+   "bytes": 6447,
+   "group": "foley",
+   "sources": [
+    "k_rpg"
+   ],
+   "note": ""
+  },
+  {
+   "id": "door_open",
+   "file": "/audio/sfx/door_open.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.906,
+   "bytes": 8771,
+   "group": "foley",
+   "sources": [
+    "k_rpg"
+   ],
+   "note": ""
+  },
+  {
+   "id": "error",
+   "file": "/audio/sfx/error.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 0.103,
+   "bytes": 2108,
+   "group": "feedback",
+   "sources": [
+    "k_interface"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_carpet_1",
+   "file": "/audio/sfx/foot_carpet_1.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.15,
+   "bytes": 2527,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_carpet_2",
+   "file": "/audio/sfx/foot_carpet_2.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.136,
+   "bytes": 2323,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_carpet_3",
+   "file": "/audio/sfx/foot_carpet_3.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.129,
+   "bytes": 2301,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_concrete_1",
+   "file": "/audio/sfx/foot_concrete_1.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.1,
+   "bytes": 2153,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_concrete_2",
+   "file": "/audio/sfx/foot_concrete_2.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.106,
+   "bytes": 2080,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_concrete_3",
+   "file": "/audio/sfx/foot_concrete_3.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.108,
+   "bytes": 2085,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_tile_1",
+   "file": "/audio/sfx/foot_tile_1.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.324,
+   "bytes": 4055,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": "tile = concrete step re-voiced"
+  },
+  {
+   "id": "foot_tile_2",
+   "file": "/audio/sfx/foot_tile_2.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.332,
+   "bytes": 3978,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": "tile = concrete step re-voiced"
+  },
+  {
+   "id": "foot_tile_3",
+   "file": "/audio/sfx/foot_tile_3.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.295,
+   "bytes": 3586,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": "tile = concrete step re-voiced"
+  },
+  {
+   "id": "foot_wood_1",
+   "file": "/audio/sfx/foot_wood_1.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.256,
+   "bytes": 3409,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_wood_2",
+   "file": "/audio/sfx/foot_wood_2.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.242,
+   "bytes": 3297,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "foot_wood_3",
+   "file": "/audio/sfx/foot_wood_3.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.55,
+   "duration": 0.244,
+   "bytes": 3247,
+   "group": "steps",
+   "sources": [
+    "k_impact"
+   ],
+   "note": ""
+  },
+  {
+   "id": "gen_start",
+   "file": "/audio/sfx/gen_start.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.85,
+   "duration": 4.494,
+   "bytes": 38002,
+   "group": "power",
+   "sources": [
+    "o_ggbot_cars",
+    "o_pauliuw_engine"
+   ],
+   "note": "generator pull-start catching into a hum (derived: car start pitched down + diesel hum)"
+  },
+  {
+   "id": "horn_car",
+   "file": "/audio/sfx/horn_car.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.75,
+   "duration": 1.027,
+   "bytes": 9683,
+   "group": "vehicle",
+   "sources": [
+    "c_janruttner_horn"
+   ],
+   "note": ""
+  },
+  {
+   "id": "horn_danfo",
+   "file": "/audio/sfx/horn_danfo.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.792,
+   "bytes": 7787,
+   "group": "vehicle",
+   "sources": [
+    "o_ggbot_cars"
+   ],
+   "note": "double honk, two detuned layers (derived from one car-horn recording)"
+  },
+  {
+   "id": "kettle_click",
+   "file": "/audio/sfx/kettle_click.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 0.245,
+   "bytes": 3248,
+   "group": "foley",
+   "sources": [
+    "k_rpg"
+   ],
+   "note": ""
+  },
+  {
+   "id": "level_up",
+   "file": "/audio/sfx/level_up.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.85,
+   "duration": 1.53,
+   "bytes": 13643,
+   "group": "reward",
+   "sources": [
+    "k_jingles"
+   ],
+   "note": "steel-drum jingle"
+  },
+  {
+   "id": "notify",
+   "file": "/audio/sfx/notify.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.75,
+   "duration": 0.262,
+   "bytes": 3475,
+   "group": "feedback",
+   "sources": [
+    "k_interface"
+   ],
+   "note": ""
+  },
+  {
+   "id": "okada_pass",
+   "file": "/audio/sfx/okada_pass.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 5.458,
+   "bytes": 46142,
+   "group": "vehicle",
+   "sources": [
+    "c_ezwa_motorbike"
+   ],
+   "note": "motorbike passing (public-domain recording)"
+  },
+  {
+   "id": "plane_takeoff",
+   "file": "/audio/sfx/plane_takeoff.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.85,
+   "duration": 15.918,
+   "bytes": 131361,
+   "group": "vehicle",
+   "sources": [
+    "c_grachev_an24"
+   ],
+   "note": "turboprop pass used as the takeoff roar (AN-24 recording; a jet takeoff is on the owner fetch list)"
+  },
+  {
+   "id": "pos_beep",
+   "file": "/audio/sfx/pos_beep.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 0.172,
+   "bytes": 2645,
+   "group": "feedback",
+   "sources": [
+    "k_digital"
+   ],
+   "note": "POS / card machine beep"
+  },
+  {
+   "id": "pot_clang",
+   "file": "/audio/sfx/pot_clang.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.863,
+   "bytes": 8373,
+   "group": "foley",
+   "sources": [
+    "k_rpg"
+   ],
+   "note": ""
+  },
+  {
+   "id": "power_cut",
+   "file": "/audio/sfx/power_cut.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.85,
+   "duration": 1.269,
+   "bytes": 11645,
+   "group": "power",
+   "sources": [
+    "o_rubberduck_sfx2",
+    "c_ranch_ac"
+   ],
+   "note": "NEPA light-out: switch click + hum dying"
+  },
+  {
+   "id": "promotion",
+   "file": "/audio/sfx/promotion.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.85,
+   "duration": 1.9,
+   "bytes": 16705,
+   "group": "reward",
+   "sources": [
+    "k_jingles"
+   ],
+   "note": "sax jingle"
+  },
+  {
+   "id": "task_star",
+   "file": "/audio/sfx/task_star.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.8,
+   "duration": 0.558,
+   "bytes": 5888,
+   "group": "reward",
+   "sources": [
+    "k_digital"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thunder_1",
+   "file": "/audio/sfx/thunder_1.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.9,
+   "duration": 4.555,
+   "bytes": 38524,
+   "group": "weather",
+   "sources": [
+    "o_rubberduck_sfx2"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thunder_2",
+   "file": "/audio/sfx/thunder_2.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.9,
+   "duration": 6.349,
+   "bytes": 53126,
+   "group": "weather",
+   "sources": [
+    "c_ezwa_rain"
+   ],
+   "note": "thunder roll with rain bed (public-domain recording)"
+  },
+  {
+   "id": "toast",
+   "file": "/audio/sfx/toast.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 0.525,
+   "bytes": 5501,
+   "group": "feedback",
+   "sources": [
+    "k_interface"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ui_back",
+   "file": "/audio/sfx/ui_back.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.6,
+   "duration": 0.074,
+   "bytes": 1944,
+   "group": "ui",
+   "sources": [
+    "k_interface"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ui_tap",
+   "file": "/audio/sfx/ui_tap.m4a",
+   "kind": "sfx",
+   "loop": false,
+   "gain": 0.6,
+   "duration": 0.096,
+   "bytes": 2112,
+   "group": "ui",
+   "sources": [
+    "k_interface"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_bank_queue",
+   "file": "/audio/amb/amb_bank_queue.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.5,
+   "duration": 14.0,
+   "bytes": 115550,
+   "group": "indoor",
+   "sources": [
+    "c_eguobyte_crowd",
+    "c_ranch_ac"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_cabin",
+   "file": "/audio/amb/amb_cabin.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.5,
+   "duration": 12.0,
+   "bytes": 99255,
+   "group": "vehicle",
+   "sources": [
+    "c_grachev_an24",
+    "c_ranch_ac"
+   ],
+   "note": "cabin drone: turboprop recording low-passed + fan hum (derived)"
+  },
+  {
+   "id": "amb_church",
+   "file": "/audio/amb/amb_church.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.5,
+   "duration": 16.5,
+   "bytes": 136067,
+   "group": "worship",
+   "sources": [
+    "c_twoscarsup_organ"
+   ],
+   "note": "organ + choir recording low-passed at 450 Hz and reverberated: wordless hum, no lyrics intelligible"
+  },
+  {
+   "id": "amb_danfo",
+   "file": "/audio/amb/amb_danfo.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 5.75,
+   "bytes": 48193,
+   "group": "vehicle",
+   "sources": [
+    "o_ggbot_cars",
+    "o_pauliuw_engine"
+   ],
+   "note": "van engine: car engine loop pitched down + diesel rumble"
+  },
+  {
+   "id": "amb_generator",
+   "file": "/audio/amb/amb_generator.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 9.5,
+   "bytes": 78917,
+   "group": "power",
+   "sources": [
+    "o_pauliuw_engine"
+   ],
+   "note": "diesel engine recording, low-passed, used as a generator hum"
+  },
+  {
+   "id": "amb_keke",
+   "file": "/audio/amb/amb_keke.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 5.336,
+   "bytes": 44770,
+   "group": "vehicle",
+   "sources": [
+    "o_ggbot_cars"
+   ],
+   "note": "derived: small-engine loop pitched down with a put-put amplitude pulse"
+  },
+  {
+   "id": "amb_kettle",
+   "file": "/audio/amb/amb_kettle.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.55,
+   "duration": 11.0,
+   "bytes": 91082,
+   "group": "kitchen",
+   "sources": [
+    "c_thore_kettle"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_market",
+   "file": "/audio/amb/amb_market.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 20.0,
+   "bytes": 164972,
+   "group": "city",
+   "sources": [
+    "c_eguobyte_crowd",
+    "c_aishatu_market",
+    "o_syncopika_coins",
+    "c_ezwa_motorbike"
+   ],
+   "note": "market murmur: CC0 crowd + CC0 market recording (two offset segments, low-passed so speech stays a murmur) + coins + a bike"
+  },
+  {
+   "id": "amb_mosque_quiet",
+   "file": "/audio/amb/amb_mosque_quiet.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.4,
+   "duration": 15.0,
+   "bytes": 123890,
+   "group": "worship",
+   "sources": [
+    "c_ranch_ac",
+    "k_impact"
+   ],
+   "note": "built from room tone only: air-conditioning hum + very distant carpet steps. No voices, no recitation, no adhan."
+  },
+  {
+   "id": "amb_office",
+   "file": "/audio/amb/amb_office.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.45,
+   "duration": 10.0,
+   "bytes": 83327,
+   "group": "indoor",
+   "sources": [
+    "c_ranch_ac",
+    "c_eguobyte_crowd"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_okada",
+   "file": "/audio/amb/amb_okada.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 3.685,
+   "bytes": 31333,
+   "group": "vehicle",
+   "sources": [
+    "o_ggbot_cars"
+   ],
+   "note": "small-engine loop (GGBot car-pack engine) voiced as an okada"
+  },
+  {
+   "id": "amb_rain_heavy",
+   "file": "/audio/amb/amb_rain_heavy.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 15.0,
+   "bytes": 124293,
+   "group": "weather",
+   "sources": [
+    "c_ezwa_rain"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_rain_light",
+   "file": "/audio/amb/amb_rain_light.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.55,
+   "duration": 14.0,
+   "bytes": 115559,
+   "group": "weather",
+   "sources": [
+    "c_cori_rain"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_sizzle",
+   "file": "/audio/amb/amb_sizzle.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.6,
+   "duration": 8.1,
+   "bytes": 67722,
+   "group": "kitchen",
+   "sources": [
+    "c_ezwa_frying"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amb_street_lagos",
+   "file": "/audio/amb/amb_street_lagos.m4a",
+   "kind": "amb",
+   "loop": true,
+   "gain": 0.55,
+   "duration": 25.0,
+   "bytes": 205845,
+   "group": "city",
+   "sources": [
+    "o_ignasd_traffic",
+    "c_eguobyte_crowd",
+    "o_ggbot_cars",
+    "c_ezwa_motorbike"
+   ],
+   "note": "composite bed: city-traffic recording + distant crowd + horns + bike passes (no Lagos-specific CC0 recording found)"
+  },
+  {
+   "id": "music_calm",
+   "file": "/audio/music/music_calm.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 38.0,
+   "bytes": 463915,
+   "group": "chill",
+   "sources": [
+    "o_wipics_calm"
+   ],
+   "note": "19 s loop repeated twice"
+  },
+  {
+   "id": "music_chill_lofi",
+   "file": "/audio/music/music_chill_lofi.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 48.0,
+   "bytes": 585733,
+   "group": "chill",
+   "sources": [
+    "o_qubodup_chilllofi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "music_funk_groove",
+   "file": "/audio/music/music_funk_groove.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 60.0,
+   "bytes": 731857,
+   "group": "funk",
+   "sources": [
+    "o_joth_funkedup"
+   ],
+   "note": "funk groove, Rhodes + guitar (not Afrobeat)"
+  },
+  {
+   "id": "music_funky_house",
+   "file": "/audio/music/music_funky_house.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 52.0,
+   "bytes": 634347,
+   "group": "dance",
+   "sources": [
+    "o_glitchart_funkyhouse"
+   ],
+   "note": "summer / beach house groove"
+  },
+  {
+   "id": "music_funky_menu",
+   "file": "/audio/music/music_funky_menu.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 36.923,
+   "bytes": 450914,
+   "group": "funk",
+   "sources": [
+    "o_iamoneabe_funkymenu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "music_island",
+   "file": "/audio/music/music_island.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 50.0,
+   "bytes": 610040,
+   "group": "chill",
+   "sources": [
+    "o_antum_island"
+   ],
+   "note": "tropical, relaxed"
+  },
+  {
+   "id": "music_lofi_beat",
+   "file": "/audio/music/music_lofi_beat.m4a",
+   "kind": "music",
+   "loop": false,
+   "gain": 0.7,
+   "duration": 36.0,
+   "bytes": 439608,
+   "group": "chill",
+   "sources": [
+    "o_omfgdude_lofi"
+   ],
+   "note": ""
+  }
+ ]
+}

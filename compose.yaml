@@ -1,0 +1,125 @@
+# Japa on your own machine: sh scripts/docker-setup.sh (or: docker compose up -d --build)
+# Settings live in docker.env. Saves live in ./data next to this file. Full guide: docs/HOSTING.md
+#
+#   phone / browser ──http──▶ web (Caddy, port JAPA_PORT, default 3000) ──▶ japa (the game, not exposed)
+#   with a domain:  ──https─▶ web-https (Caddy, ports 80 + 443, profile "https") ──▶ japa
+#
+# Caddy is always in front: adapter-node takes the site's address from the forwarded headers (it no longer
+# reads ORIGIN), it compresses the big model files, and the game sees each visitor's real IP.
+#
+# Machine settings go in a file named .env next to this one (scripts/docker-setup.sh writes the first ones):
+#   JAPA_BIND      the address port JAPA_PORT listens on. Default 127.0.0.1: this machine only. The setup script
+#                  writes 0.0.0.0 for a home-network install (an http:// ORIGIN) so phones can reach it. Docker
+#                  publishes ports past ufw/firewalld, so this setting, not the firewall, keeps the port private.
+#   JAPA_PORT      that port (default 3000)
+#   JAPA_MEM, JAPA_HEAP_MB, JAPA_CPUS, JAPA_PIDS, JAPA_WEB_MEM, JAPA_BODY_LIMIT: the limits in x-limits below
+#   JAPA_UID/JAPA_GID, JAPA_XFF_DEPTH, JAPA_TRUSTED_PROXIES: see the services below and docs/HOSTING.md
+
+# Every container's log is rotated: at most 5 files of 20 MB each, so no flood of requests can fill the disk that
+# this machine shares with other services (INFRA-3/HOST-3). Applies when a container is (re)created.
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+# Hardening for every container (INFRA-11/HOST-6): no Linux capabilities, no way to gain privileges (setuid
+# binaries do nothing), and a read-only root filesystem; only the mounted folders and /tmp can be written.
+x-hardening: &hardening
+  restart: unless-stopped
+  logging: *logging
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+
+# The limits, in one place. Each can be changed in .env (e.g. JAPA_MEM=1536m) without editing this file.
+x-limits:
+  # the game: memory cap; its JavaScript heap (keep about 2/3 of the cap, so Node collects garbage before the
+  # kernel kills it); CPU share (a runaway leaves the rest of the machine to MongoDB and the other sites);
+  # process/thread cap (stops a fork bomb)
+  game: &game-limits
+    mem_limit: ${JAPA_MEM:-1g}
+    # no swap: memory and swap together equal the memory cap, so decrypted voice notes (and every other buffer) never
+    # land in a swap file on disk (docs/PLACE-CHAT-SPEC.md §8.3). Keep it equal to mem_limit if you change JAPA_MEM.
+    memswap_limit: ${JAPA_MEM:-1g}
+    cpus: ${JAPA_CPUS:-1.5}
+    pids_limit: ${JAPA_PIDS:-256}
+  # Caddy
+  web: &web-limits
+    mem_limit: ${JAPA_WEB_MEM:-256m}
+    pids_limit: 256
+
+# Images pinned by digest (INFRA-6): a rebuild or re-pull gets exactly these bytes. Refresh monthly, see
+# docs/HOSTING.md "Updating the pinned images". The game's Node image is pinned in the Dockerfile.
+x-caddy: &caddy
+  <<: [*hardening, *web-limits]
+  image: caddy:2.11.7@sha256:f2a1290d0463aad60660d4ec134943f183ee2a5f6c3eb7bf32dd984f2f020772
+  depends_on: [japa]
+  # /usr/bin/caddy carries the file capability cap_net_bind_service, and the kernel refuses to start a binary
+  # whose file capabilities are missing from the container's set, so this one stays (even for port 3000)
+  cap_add: [NET_BIND_SERVICE]
+
+services:
+  japa:
+    <<: [*hardening, *game-limits]
+    build: .
+    image: japa:latest
+    env_file: docker.env
+    environment:
+      PROTOCOL_HEADER: x-forwarded-proto
+      HOST_HEADER: x-forwarded-host
+      ADDRESS_HEADER: x-forwarded-for
+      # one more when another proxy (e.g. an existing nginx) sits in front of Caddy
+      XFF_DEPTH: ${JAPA_XFF_DEPTH:-1}
+      # The outer ceiling on any request body; adapter-node answers 413 above it (its default is 512K). The real
+      # limits are per route, in src/hooks.server.ts: 64 KB for every route (GROW-1), 512 KiB for the voice-note upload
+      # (PUT /api/place/voice/upload/<id>, docs/PLACE-CHAT-SPEC.md §8.3). 520K leaves room for that upload and nothing
+      # more. If the voice cap ever rises, this, nginx's client_max_body_size and client_body_buffer_size move with it.
+      # Do not pin JAPA_BODY_LIMIT=64K in .env any more: voice notes would all be refused.
+      BODY_SIZE_LIMIT: ${JAPA_BODY_LIMIT:-520K}
+      NODE_OPTIONS: --max-old-space-size=${JAPA_HEAP_MB:-640}
+    # the app writes ./data as this user; 1000 is the first account on most Linux installs (check: id -u).
+    # On a shared server give it an account of its own instead (docs/HOSTING.md, "A user of its own").
+    user: "${JAPA_UID:-1000}:${JAPA_GID:-1000}"
+    volumes:
+      - ./data:/app/data
+    # SQLite's temporary files and Node's os.tmpdir(); everything else outside ./data is read-only
+    tmpfs:
+      - /tmp:size=64m
+
+  web:
+    <<: *caddy
+    environment:
+      # proxies whose X-Forwarded-* headers Caddy passes on. Behind an existing nginx: that nginx container's own
+      # address as a /32, never its whole network (INFRA-4)
+      TRUSTED_PROXIES: ${JAPA_TRUSTED_PROXIES:-127.0.0.1/32}
+    ports:
+      - "${JAPA_BIND:-127.0.0.1}:${JAPA_PORT:-3000}:3000"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    # this Caddy serves plain http only and keeps no certificates: its state lives in memory
+    tmpfs:
+      - /data:size=16m
+      - /config:size=16m
+      - /tmp:size=16m
+
+  # Optional: a real domain pointed at this machine, ports 80 and 443 forwarded to it.
+  #   put DOMAIN=japa.example.com and COMPOSE_PROFILES=https in .env, then: docker compose up -d
+  web-https:
+    <<: *caddy
+    profiles: ["https"]
+    environment:
+      DOMAIN: ${DOMAIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile.https:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    tmpfs:
+      - /tmp:size=16m
+
+volumes:
+  caddy-data:
+  caddy-config:

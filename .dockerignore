@@ -1,0 +1,17 @@
+node_modules
+build
+.svelte-kit
+.git
+.qa
+data
+promo
+tools
+test-results
+tests/results
+playwright-report
+.env
+.env.*
+!.env.example
+docker.env
+*.log
+.DS_Store
