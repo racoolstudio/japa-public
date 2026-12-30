@@ -5,7 +5,7 @@ import { normalizeEmail } from './auth.ts';
 /**
  * One account per inbox (ECON-3). users.email keeps the address as typed (lower-cased): that is where mail goes.
  * users.email_key holds the normalised form (normalizeEmail: lower-case, no +tag, Gmail dots folded, googlemail →
- * gmail) under a UNIQUE index, so name+1@gmail.com and n.a.m.e@googlemail.com are the same inbox to signup.
+ * gmail) under a UNIQUE index, so name+1@gmail.example and n.a.m.e@googlemail.example are the same inbox to signup.
  *
  * The column lives here rather than in schema.ts so no other query depends on it: it is added on first use (signup
  * imports this module), and older rows are filled in once, oldest account first. Two old accounts that share an

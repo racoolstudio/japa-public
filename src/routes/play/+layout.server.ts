@@ -65,7 +65,7 @@ export const load: LayoutServerLoad = ({ locals, url }) => {
 		tasksLive: shiftTasksOn() ? tasksLive() : [],
 		// the owner's announcement and any pay event on now (/admin/controls): the HUD's slim banner and the shift card
 		notice: noticeFor(now),
-		// an unverified player: the banner and the Me page show the address masked (ri•••@gmail.com), never the whole of it
+		// an unverified player: the banner and the Me page show the address masked (ri•••@gmail.example), never the whole of it
 		verify: locals.user.verified ? null : { masked: maskedFor(locals.user) }
 	};
 };

@@ -48,7 +48,7 @@ const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
 let server: Server;
 let fakeBase = '';
 /** the identity the next authorization returns, and what to break */
-let next: { identity: Identity; badState?: boolean; badSig?: boolean; badClient?: boolean } = { identity: { sub: 's0', email: 'x@gmail.com', name: 'X' } };
+let next: { identity: Identity; badState?: boolean; badSig?: boolean; badClient?: boolean } = { identity: { sub: 's0', email: 'x@gmail.example', name: 'X' } };
 const codes = new Map<string, Auth>();
 const seen: { auth: URLSearchParams[]; token: URLSearchParams[] } = { auth: [], token: [] };
 
@@ -226,7 +226,7 @@ test('1. the button is a plain link, 44 px tall, on /login and /signup; /auth/go
 test('2. a new Google user signs up through the provider and lands in the game, verified, with no password; Google again logs in; a password cannot', async ({ browser }) => {
 	test.setTimeout(240_000);
 	const sub = `gnew${tail()}`;
-	const email = `gnew${tail()}@gmail.com`;
+	const email = `gnew${tail()}@gmail.example`;
 	next = { identity: { sub, email, name: 'Ada Obi' } };
 	seen.auth.length = 0;
 	const ctx = await fresh(browser);
@@ -239,7 +239,7 @@ test('2. a new Google user signs up through the provider and lands in the game, 
 	await expect(p.locator('[data-google-signup]')).toBeVisible();
 	await expect(p.getByText('Ada Obi')).toBeVisible();
 	await expect(p.locator('main, .page').first()).not.toContainText(email);
-	await expect(p.locator('main, .page').first()).toContainText(`${email.slice(0, 2)}•••@gmail.com`);
+	await expect(p.locator('main, .page').first()).toContainText(`${email.slice(0, 2)}•••@gmail.example`);
 	expect(subRow(sub), 'no account yet').toBe('');
 	const handle = uniqueHandle('gnu');
 	await beBorn(p, handle);
@@ -279,12 +279,12 @@ test('3. an existing VERIFIED account with the same inbox (dots, googlemail) is 
 	test.setTimeout(240_000);
 	const r = tail();
 	const ctx = await fresh(browser);
-	const u = await passwordUser(ctx, 'glk', `gl${r}x@gmail.com`);
+	const u = await passwordUser(ctx, 'glk', `gl${r}x@gmail.example`);
 	q(`update users set verified = 1 where id = ${u.id}`);
 	const hashBefore = col(u.id, 'password_hash');
 	const sub = `glink${tail()}`;
 	// the same inbox in another spelling: dots do not count at gmail, googlemail is gmail
-	next = { identity: { sub, email: `g.l${r}.x@googlemail.com`, name: 'Linked Person' } };
+	next = { identity: { sub, email: `g.l${r}.x@googlemail.example`, name: 'Linked Person' } };
 	const ctx2 = await fresh(browser);
 	const p = await ctx2.newPage();
 	await p.goto('/auth/google/start?next=/play/me');
@@ -305,7 +305,7 @@ test('4. an existing UNVERIFIED account with the same inbox is taken over by its
 	test.setTimeout(240_000);
 	const r = tail();
 	const squatter = await fresh(browser);
-	const u = await passwordUser(squatter, 'gtk', `gt${r}@gmail.com`);
+	const u = await passwordUser(squatter, 'gtk', `gt${r}@gmail.example`);
 	// the squatter is logged in (their session works) and has a push-style second session
 	const sp = await squatter.newPage();
 	await sp.goto('/play/me');
@@ -313,7 +313,7 @@ test('4. an existing UNVERIFIED account with the same inbox is taken over by its
 	expect(Number(q(`select count(*) from sessions where user_id = ${u.id}`))).toBeGreaterThanOrEqual(1);
 	expect(col(u.id, 'verified')).toBe('0');
 	const sub = `gtake${tail()}`;
-	next = { identity: { sub, email: `gt${r}@gmail.com`, name: 'Real Owner' } };
+	next = { identity: { sub, email: `gt${r}@gmail.example`, name: 'Real Owner' } };
 	const owner = await fresh(browser);
 	const p = await owner.newPage();
 	await p.goto('/auth/google/start?next=/play/me');
@@ -351,7 +351,7 @@ test('5. a bad state, a missing cookie, a refusal, an email Google has not verif
 		expect(await p.locator('body').innerText(), 'no stack trace on the page').not.toMatch(/at \w+ \(|Error:|Stack|Traceback|500/);
 		await ctx.close();
 	};
-	const id = () => ({ sub: `gbad${tail()}`, email: `gbad${tail()}@gmail.com`, name: 'Bad' });
+	const id = () => ({ sub: `gbad${tail()}`, email: `gbad${tail()}@gmail.example`, name: 'Bad' });
 	// the provider sends back a state that is not the cookie's
 	next = { identity: id(), badState: true };
 	await line((p) => p.goto('/auth/google/start'), /expired or did not match/, 'state');
@@ -391,7 +391,7 @@ test('5. a bad state, a missing cookie, a refusal, an email Google has not verif
 test('6. an admin with no password steps up with a fresh Google sign-in (prompt=login, max_age=0, auth_time checked); a stale Google session is refused', async ({ browser }) => {
 	test.setTimeout(240_000);
 	const sub = `gadm${tail()}`;
-	const email = `gadm${tail()}@gmail.com`;
+	const email = `gadm${tail()}@gmail.example`;
 	next = { identity: { sub, email, name: 'Admin Person' } };
 	const ctx = await fresh(browser);
 	const p = await ctx.newPage();
@@ -417,7 +417,7 @@ test('6. an admin with no password steps up with a fresh Google sign-in (prompt=
 	expect((await ctx.request.get('/admin/place', { maxRedirects: 0, headers: { accept: 'text/html' } })).status()).toBe(303);
 	expect(Number(q(`select count(*) from mod_actions where admin_user_id = ${id} and action = 'stepup-fail'`))).toBeGreaterThanOrEqual(1);
 	// another person's Google sign-in is refused too
-	next = { identity: { sub: `other${tail()}`, email: `other${tail()}@gmail.com`, name: 'Somebody Else' } };
+	next = { identity: { sub: `other${tail()}`, email: `other${tail()}@gmail.example`, name: 'Somebody Else' } };
 	await p.goto('/admin/confirm?next=%2Fadmin%2Fplace');
 	await p.locator('[data-admin-google]').click();
 	await p.waitForURL(/\/admin\/confirm\?g=failed/, { timeout: 30_000 });

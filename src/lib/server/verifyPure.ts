@@ -1,6 +1,6 @@
 /** The pure parts of the verify flow (scripts/admin-rules.ts checks them): the masked address and the safe return path. */
 
-/** "ri•••@gmail.com": two letters of the name (one when it is short), three dots, the whole domain */
+/** "ri•••@gmail.example": two letters of the name (one when it is short), three dots, the whole domain */
 export function maskEmail(email: string): string {
 	const at = email.lastIndexOf('@');
 	if (at < 1) return '•••';

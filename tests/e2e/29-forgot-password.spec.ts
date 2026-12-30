@@ -22,6 +22,8 @@ const FORM = { 'content-type': 'application/x-www-form-urlencoded', 'x-sveltekit
 const HTML_FORM = { 'content-type': 'application/x-www-form-urlencoded', accept: 'text/html', origin: BASE };
 const SENT = 'If that account exists, a link is on its way. Check Inbox and Spam.';
 const NEW_PASSWORD = 'brand-new-pass-77';
+/** never set on any account */
+const OTHER_PASSWORD = `${NEW_PASSWORD}-other`;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 interface U {
@@ -217,10 +219,10 @@ test('4. a link works once: looking does not spend it, the form does, a second u
 	const ctx2 = await anon(browser);
 	const ok = await ctx2.request.post('/reset', { data: new URLSearchParams({ token: tokenOf(second), password: NEW_PASSWORD }).toString(), headers: FORM });
 	expect(((await ok.json()) as { type?: string }).type).toBe('redirect');
-	const again = await ctx2.request.post('/reset', { data: new URLSearchParams({ token: tokenOf(second), password: 'another-pass-123' }).toString(), headers: FORM });
+	const again = await ctx2.request.post('/reset', { data: new URLSearchParams({ token: tokenOf(second), password: OTHER_PASSWORD }).toString(), headers: FORM });
 	expect(((await again.json()) as { type?: string }).type, 'a spent link is refused').toBe('failure');
 	expect(await loginStatus(await anon(browser), u.handle, NEW_PASSWORD)).toBe(303);
-	expect(await loginStatus(await anon(browser), u.handle, 'another-pass-123')).toBe(400);
+	expect(await loginStatus(await anon(browser), u.handle, OTHER_PASSWORD)).toBe(400);
 });
 
 test('5. an expired link (30 minutes) is refused, by the page and by a direct POST, and changes nothing', async ({ browser }) => {
@@ -278,11 +280,11 @@ test('7. an account is sent at most 3 links an hour (the 4th ask is answered the
 
 test('8. a Google-only account (no password) gets the same link and can set a password; a Gmail-style spelling of the email finds its account', async ({ browser }) => {
 	const base = `fph${Date.now().toString(36).slice(-5)}`;
-	const u = await newUser(browser, 'fph', `${base}.x@gmail.com`);
+	const u = await newUser(browser, 'fph', `${base}.x@gmail.example`);
 	q(`update users set password_hash = '' where id = ${u.id}`);
 	const ctx = await anon(browser);
 	// dots and +tags are the same inbox
-	const a = await ask(ctx, `${base}x+japa@GoogleMail.com`);
+	const a = await ask(ctx, `${base}x+japa@GoogleMail.example`);
 	expect(a.sentence).toBe(SENT);
 	const link = await linkOf(ctx, u.handle);
 	expect(link, 'a Google-only account gets a link').toContain('/reset?token=');

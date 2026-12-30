@@ -22,7 +22,7 @@ const keys: Record<string, JsonWebKey> = { k1: pub };
 const lookup = (kid: string) => keys[kid] ?? null;
 
 const b64 = (o: object | string) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
-const claims = (over: Record<string, unknown> = {}) => ({ iss: 'https://accounts.google.com', aud: CLIENT, sub: '1234567890', email: 'Ada.Obi@Gmail.com', email_verified: true, name: 'Ada Obi', nonce: NONCE, iat: sec - 10, exp: sec + 3000, ...over });
+const claims = (over: Record<string, unknown> = {}) => ({ iss: 'https://accounts.google.com', aud: CLIENT, sub: '1234567890', email: 'Ada.Obi@Gmail.example', email_verified: true, name: 'Ada Obi', nonce: NONCE, iat: sec - 10, exp: sec + 3000, ...over });
 function token(over: Record<string, unknown> = {}, o: { header?: Record<string, unknown>; key?: ReturnType<typeof generateKeyPairSync>['privateKey'] } = {}): string {
 	const h = b64({ alg: 'RS256', typ: 'JWT', kid: 'k1', ...(o.header ?? {}) });
 	const p = b64(claims(over));
@@ -43,7 +43,7 @@ const ok = async (name: string, fn: () => Promise<void> | void) => {
 await ok('a good token is accepted and read: sub, email lower-cased, name', async () => {
 	const c = await run(token());
 	assert.equal(c.sub, '1234567890');
-	assert.equal(c.email, 'ada.obi@gmail.com');
+	assert.equal(c.email, 'ada.obi@gmail.example');
 	assert.equal(c.name, 'Ada Obi');
 	assert.equal(c.authTime, null);
 	assert.equal((await run(token({ iss: 'accounts.google.com' }))).sub, '1234567890', 'the bare issuer is Google too');
@@ -89,7 +89,7 @@ await ok('an email Google has not verified is refused', async () => {
 await ok('a bad signature is refused (other key, altered claims, truncated)', async () => {
 	await refuses(token({}, { key: other.privateKey }), 'signature', 'signed by another key');
 	const [h, p, s] = token().split('.');
-	const forged = b64(claims({ sub: 'attacker', email: 'victim@gmail.com' }));
+	const forged = b64(claims({ sub: 'attacker', email: 'victim@gmail.example' }));
 	await refuses(`${h}.${forged}.${s}`, 'signature', 'claims swapped under the same signature');
 	await refuses(`${h}.${p}.${s.slice(0, -4)}`, 'signature', 'truncated signature');
 	await refuses(`${h}.${p}.`, 'format', 'empty signature');

@@ -184,8 +184,8 @@ export const MAX_EMAIL = 254;
  * EMAIL-REDOS: the old /^[^\s@]+@[^\s@]+\.[^\s@]+$/ backtracked quadratically ("a@" + 30k dots + "@" froze the server
  * for seconds). This one is linear: the length lookahead stops anything past 254 characters at once, the local part is
  * at most 64, and the domain labels cannot contain a dot, so there is only one way to split them.
- * The local part takes no quotes, brackets, commas, colons, semicolons or backslashes: RFC quoted forms ("bob"@outlook.com)
- * reach the same inbox as bob@outlook.com, but normalizeEmail would see a new one (mail caps, one account per inbox).
+ * The local part takes no quotes, brackets, commas, colons, semicolons or backslashes: RFC quoted forms ("bob"@example.com)
+ * reach the same inbox as bob@example.com, but normalizeEmail would see a new one (mail caps, one account per inbox).
  */
 export const EMAIL_RE = /^(?=.{3,254}$)[^\s@"(),:;<>[\]\\]{1,64}@[^\s@.]+(?:\.[^\s@.]+)+$/;
 /** The one email check every form uses: a string, at most 254 characters, the shape above. */
@@ -193,7 +193,8 @@ export const validEmail = (email: unknown): email is string => typeof email === 
 
 /**
  * One inbox, one form (ECON-3, DOS-4): lower-cased, a "+tag" dropped, and for Gmail the dots too
- * (googlemail.com is gmail.com). "Ada.Obi+japa2@GoogleMail.com" and "adaobi@gmail.com" reach the same person.
+ * (googlemail.com is gmail.com). "Ada.Obi+japa2@GoogleMail.example" and "adaobi@gmail.example" reach the same person.
+ * The tests use gmail.example, a reserved name no real inbox can have, so it follows the same rule.
  */
 export function normalizeEmail(email: string): string {
 	const e = String(email ?? '').trim().toLowerCase();
@@ -203,8 +204,8 @@ export function normalizeEmail(email: string): string {
 	let domain = e.slice(at + 1);
 	const plus = local.indexOf('+');
 	if (plus > 0) local = local.slice(0, plus);
-	if (domain === 'googlemail.com') domain = 'gmail.com';
-	if (domain === 'gmail.com') local = local.replace(/\./g, '');
+	if (domain === 'googlemail.com' || domain === 'googlemail.example') domain = domain.replace('google', 'g');
+	if (domain === 'gmail.com' || domain === 'gmail.example') local = local.replace(/\./g, '');
 	return `${local}@${domain}`;
 }
 

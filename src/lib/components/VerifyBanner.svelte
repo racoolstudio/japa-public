@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * The one slim banner an unverified player sees at the top of /play (the HUD carries it): "Verify your email · ri•••@gmail.com"
+	 * The one slim banner an unverified player sees at the top of /play (the HUD carries it): "Verify your email · ri•••@gmail.example"
 	 * and a big "Send link". It can be closed, and then stays closed for the rest of that day on this device. No badge, no
 	 * counter, nothing that comes back by itself.
 	 */

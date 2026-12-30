@@ -23,7 +23,7 @@
 	<form method="GET" class="stack" role="search" aria-label="Find a player" data-search>
 		<label for="q">Handle or email</label>
 		<div class="row">
-			<input id="q" name="q" type="search" value={data.q} placeholder="tunde, or tunde@gmail.com" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" />
+			<input id="q" name="q" type="search" value={data.q} placeholder="tunde, or tunde@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" />
 			<button class="btn primary">Search</button>
 		</div>
 	</form>

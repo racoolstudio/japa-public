@@ -119,7 +119,7 @@ const reasonOk = 'Rules check: the player asked on support';
 
 const owner = user('the_owner', 'owner@rules.test', { verified: 1 });
 const flagged = user('flag_admin', 'flag@rules.test', { verified: 1, admin: 1 });
-const ada = person('ada_obi', 'adaobi@gmail.com');
+const ada = person('ada_obi', 'adaobi@gmail.example');
 const tunde = person('tunde_g', 'tunde@rules.test');
 
 // ---------------------------------------------------------------- the common checks
@@ -349,7 +349,7 @@ await ok('unban: a reason and a confirm, the log keeps before and after, and the
 	assert.equal(sessionsOf(ada.userId), 1);
 });
 await ok('a new account on the inbox of a banned one is banned too (the same address, a +tag, dots); an unbanned or unknown inbox is not', () => {
-	const evader = person('evader_one', 'evader.one@gmail.com');
+	const evader = person('evader_one', 'evader.one@gmail.example');
 	good(A.banPlayer(owner, evader.userId, 'Chargeback fraud, three cards', true));
 	const born = (typed: string, handle: string) => {
 		// what routes/signup does inside its transaction: EMAIL-ENUM gives a taken inbox a placeholder address and a claim
@@ -358,7 +358,7 @@ await ok('a new account on the inbox of a banned one is banned too (the same add
 		if (own) setEmailClaim(id, typed);
 		return { id, banned: own ? inheritBan(id, own.email, NOW0) : false };
 	};
-	for (const [typed, h] of [['evader.one@gmail.com', 'again_same'], ['Evader.One+again@gmail.com', 'again_tag'], ['evaderone@googlemail.com', 'again_dots']] as const) {
+	for (const [typed, h] of [['evader.one@gmail.example', 'again_same'], ['Evader.One+again@gmail.example', 'again_tag'], ['evaderone@googlemail.example', 'again_dots']] as const) {
 		const b = born(typed, h);
 		assert.equal(b.banned, true, `${typed} is the banned inbox`);
 		assert.equal(isBanned(b.id), true);
@@ -380,7 +380,7 @@ await ok('a new account on the inbox of a banned one is banned too (the same add
 	assert.equal(born('nobody.at.all@rules.test', 'free_inbox').banned, false);
 	// the original is unbanned: its clones stay banned until someone looks at them, and a later signup on the inbox is not banned
 	good(A.unbanPlayer(owner, evader.userId, 'It was a mix-up with another person', true));
-	assert.equal(born('evader.one@gmail.com', 'after_unban').banned, false);
+	assert.equal(born('evader.one@gmail.example', 'after_unban').banned, false);
 	assert.match(A.playerView(one("SELECT id FROM users WHERE handle = 'again_same'").id)!.actions[0].label, /Banned from the game/);
 	assert.equal(A.playerView(one("SELECT id FROM users WHERE handle = 'again_same'").id)!.banned?.by, null, 'by nobody in particular');
 });
@@ -459,10 +459,10 @@ await ok('search: handle and email prefixes, any case, normalised email, newest 
 	assert.deepEqual(h('tu%'), [], 'a percent sign is a letter, not a wildcard');
 	assert.deepEqual(h('reset.m'), ['reset_me'], 'an email prefix');
 	assert.deepEqual(h('RESET.ME@RULES.TEST'), ['reset_me'], 'a whole address, any case');
-	assert.deepEqual(h('Ada.Obi+japa2@GoogleMail.com'), ['ada_obi'], 'the same inbox written with dots, a +tag and googlemail');
+	assert.deepEqual(h('Ada.Obi+japa2@GoogleMail.example'), ['ada_obi'], 'the same inbox written with dots, a +tag and googlemail');
 	assert.deepEqual(h('adaobi@gm'), ['ada_obi'], 'a normalised prefix');
 	const hit = A.searchPlayers('ada_obi')[0];
-	assert.equal(hit.email, 'adaobi@gmail.com');
+	assert.equal(hit.email, 'adaobi@gmail.example');
 	assert.equal(hit.verified, true);
 	assert.equal(hit.banned, false);
 	assert.equal(hit.city, 'Lagos');
@@ -497,7 +497,7 @@ await ok('opening a player is logged once per admin and player in 30 s, with no 
 	assert.equal(log.at(-1)!.case_ref, null);
 	const v = A.playerView(ada.userId)!;
 	assert.equal(v.handle, 'ada_obi');
-	assert.equal(v.email, 'adaobi@gmail.com');
+	assert.equal(v.email, 'adaobi@gmail.example');
 	assert.equal(v.verified, true);
 	assert.equal(v.signIn, 'Password');
 	assert.equal(v.isAdmin, false);

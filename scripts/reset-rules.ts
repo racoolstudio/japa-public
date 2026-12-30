@@ -62,7 +62,7 @@ const rowOf = (id: number) => rows('SELECT * FROM password_resets WHERE user_id 
 /** the token in the newest link for a handle */
 const tokenFor = (handle: string) => new URL(R.devResetLink(handle)!).searchParams.get('token')!;
 
-const ada = user('ada_obi', 'adaobi@gmail.com', { verified: 0, token: 'old-verify-token' });
+const ada = user('ada_obi', 'adaobi@gmail.example', { verified: 0, token: 'old-verify-token' });
 const tunde = user('tunde_g', 'tunde@example.com', { verified: 1 });
 const google = user('gina_g', 'gina@example.com', { hash: '', verified: 1 });
 const claim = user('claimed_life', 'abc123abc123@claim');
@@ -95,7 +95,7 @@ await ok('asking by handle makes a link; only the SHA-256 is stored, never the t
 
 await ok('an email finds the account too: lower case, +tag dropped, Gmail dots folded; a handle is case-blind', () => {
 	const before = tokenFor('ada_obi');
-	assert.equal(R.requestReset('Ada.Obi+japa@GoogleMail.com', ORIGIN, NOW + MIN), 'sent');
+	assert.equal(R.requestReset('Ada.Obi+japa@GoogleMail.example', ORIGIN, NOW + MIN), 'sent');
 	assert.notEqual(tokenFor('ada_obi'), before);
 	assert.equal(R.requestReset('TUNDE@example.com', ORIGIN, NOW), 'sent');
 	assert.equal(R.requestReset('tunde_G', ORIGIN, NOW + MIN), 'sent');
