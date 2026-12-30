@@ -1,5 +1,5 @@
 #!/bin/sh
-# Nightly Japa backup, installed on the server as /usr/local/sbin/japa-backup.sh (run by /etc/cron.d/japa-backup).
+# Japa backup for a server. Run it by hand on the server: it schedules nothing.
 # A consistent copy of the live SQLite database through SQLite's online backup API (safe while the game writes;
 # never cp a live WAL database), integrity-checked, packed with the secrets that are not in the database
 # (data/vapid.json, docker.env), root-only. Keeps 14 nightly and 8 weekly archives in /var/backups/japa.

@@ -44,7 +44,7 @@ test('a stranger asks for money: it waits on the profile, refusing is free, a bl
 	const a = await account('sgA');
 	const c = await account('sgC');
 	const p0 = pressure(b.handle);
-	const ask = await social(a.cookie, { kind: 'askMoney', handle: b.handle, naira: '1500', note: 'abeg ‮o​wo' });
+	const ask = await social(a.cookie, { kind: 'askMoney', handle: b.handle, naira: '1500', note: 'abeg \u202eo\u200bwo' });
 	expect(ask.failed, ask.text).toBe(false);
 	expect(ask.text).toMatch(/waits on/);
 	expect(q(`select count(*) from feed where player_id=${pid(b.handle)} and text like '%${a.handle}%'`)).toBe('0');
@@ -98,7 +98,7 @@ test('gist: bidi and invisible characters are stripped, links are refused, plain
 		await page.goto('/play/gist');
 		await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 30_000 });
 		const text = `owambe tonight ${Date.now()}`;
-		await page.locator('textarea[name=body]').fill(`${text}‮ ​`);
+		await page.locator('textarea[name=body]').fill(`${text}\u202e \u200b`);
 		await page.getByRole('button', { name: 'Post', exact: true }).click();
 		await waitForToast(page, /Gist posted/);
 		await expect(page.locator('.card').filter({ hasText: text }).first()).toBeVisible();

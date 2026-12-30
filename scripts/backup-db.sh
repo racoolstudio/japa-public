@@ -6,8 +6,7 @@
 #   sh scripts/backup-db.sh                    -> ../japa-backups next to the game folder (outside it, so deploys,
 #                                                 which mirror the game folder, never delete a backup)
 #   BACKUP_DIR=/srv/backups/japa KEEP_DAYS=30 sh scripts/backup-db.sh
-# Daily at 03:30 from root's crontab (sudo crontab -e), then copy the folder off the machine (restic, rclone):
-#   30 3 * * * sh /srv/japa/scripts/backup-db.sh >> /var/log/japa-backup.log 2>&1
+# It schedules nothing. Copy the backup folder off the machine afterwards.
 # Restore: docker compose stop japa; gunzip -c <backup>.db.gz > data/japa.db; rm -f data/japa.db-wal data/japa.db-shm;
 #          rm -rf data/placechat; docker compose start japa
 #

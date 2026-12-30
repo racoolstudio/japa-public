@@ -10,7 +10,6 @@
 		"play": "vite dev --host --port 5180 --strictPort",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"sim": "tsx scripts/sim.ts",

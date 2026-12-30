@@ -19,8 +19,8 @@ const on = { limits: true, shed: true, load: idle };
 const lagged = (lag: number): Load => ({ lag, util: 0 });
 
 await ok('clientNetwork folds IPv6 to /64 and keeps IPv4', () => {
-	assert.equal(clientNetwork('203.0.113.9'), '203.0.113.9');
-	assert.equal(clientNetwork('::ffff:203.0.113.9'), '203.0.113.9');
+	assert.equal(clientNetwork('192.168.7.9'), '192.168.7.9');
+	assert.equal(clientNetwork('::ffff:192.168.7.9'), '192.168.7.9');
 	assert.equal(clientNetwork('2001:db8:1:2:aaaa::1'), '2001:db8:1:2::/64');
 	assert.equal(clientNetwork('2001:db8:1:2:ffff:ffff:ffff:fffe'), '2001:db8:1:2::/64');
 	assert.equal(clientNetwork('2001:db8::1'), '2001:db8:0:0::/64');
@@ -62,7 +62,7 @@ await ok('visitors without a session share a bucket per network (/64 for IPv6), 
 	for (let i = 0; i < 400; i++) if (!admit({ ...on, userId: null, ip: `2001:db8:5:6::${(i + 1).toString(16)}`, now: T0 })) a++;
 	assert.equal(a, EDGE.anon.burst, 'rotating addresses inside one /64 does not buy fresh buckets');
 	assert.equal(admit({ ...on, userId: null, ip: '2001:db8:5:7::1', now: T0 }), null, 'the next /64 is its own network');
-	assert.equal(admit({ ...on, userId: null, ip: '198.51.100.4', now: T0 }), null);
+	assert.equal(admit({ ...on, userId: null, ip: '192.168.9.4', now: T0 }), null);
 });
 
 await ok('RATE_LIMIT=off (limits false) lets everything through when not shedding', () => {

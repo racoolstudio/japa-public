@@ -11,7 +11,7 @@ RUN apt-get update \
 	&& apt-get install -y --no-install-recommends python3 make g++ \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& npm install -g pnpm@12.9.1
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 # the context includes REVISION when the deploy wrote it: vite.config.ts names the build after that
 # commit, so /_app/version.json says which commit is live (GAP6-3)
@@ -27,6 +27,7 @@ ENV NODE_ENV=production \
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/build ./build
+COPY deploy/healthcheck.mjs ./healthcheck.mjs
 # saves and the generated push keys live in /app/data (compose mounts ./data there).
 # No setuid/setgid programs (su, mount, passwd...): nothing in the container can become root (INFRA-11/HOST-6;
 # compose's no-new-privileges blocks them too).
@@ -35,5 +36,5 @@ RUN mkdir -p /app/data && chown node:node /app/data \
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-	CMD node -e "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+	CMD ["node", "healthcheck.mjs"]
 CMD ["node", "build"]

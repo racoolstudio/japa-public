@@ -207,20 +207,20 @@ await ok('a sent link is counted as a log line in dev, and nothing is counted fo
 
 await ok('network limits: 5 asks from one address, then no; a /64 holds a whole host; the site has a ceiling', () => {
 	for (const k of ['forgot:site']) clearBucket(k);
-	const v4 = Array.from({ length: 7 }, () => R.askAllowed('203.0.113.9'));
+	const v4 = Array.from({ length: 7 }, () => R.askAllowed('192.168.7.9'));
 	assert.deepEqual(v4, [true, true, true, true, true, false, false], '5 at once, then wait');
-	assert.equal(R.askAllowed('203.0.113.10'), true, 'another address has its own bucket');
+	assert.equal(R.askAllowed('192.168.7.10'), true, 'another address has its own bucket');
 	// one IPv6 host cycles through its /64: each address is new to the per-address bucket, the /64 is not
 	const v6 = Array.from({ length: 14 }, (_, i) => R.askAllowed(`2001:db8:5:6::${(i + 1).toString(16)}`));
 	assert.deepEqual(v6.slice(0, 12), Array(12).fill(true), '12 at once for the network');
 	assert.deepEqual(v6.slice(12), [false, false], 'then the /64 is refused, whatever the address');
 	assert.equal(R.askAllowed('2001:db8:7:8::1'), true, 'another /64 is fine');
 	clearBucket('forgot:site');
-	const site = Array.from({ length: 22 }, (_, i) => R.askAllowed(`198.51.100.${i + 1}`));
+	const site = Array.from({ length: 22 }, (_, i) => R.askAllowed(`192.168.9.${i + 1}`));
 	assert.equal(site.filter(Boolean).length, 20, 'the site takes 20 at once');
 	assert.equal(site[20] || site[21], false, 'and then asks everyone to wait');
 	clearBucket('forgot:site');
-	assert.equal(R.setAllowed('203.0.113.9'), true);
+	assert.equal(R.setAllowed('192.168.7.9'), true);
 	assert.equal(R.askAllowed(null), true, 'no address from the proxy: one shared bucket, still limited');
 });
 
