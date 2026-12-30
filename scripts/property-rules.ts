@@ -660,7 +660,7 @@ function houseInvariants(p: PlayerState, label: string, ts = 1) {
 		ok(x.condition >= 0 && x.condition <= 100 && Number.isFinite(x.mark) && x.mark >= -(x.owedTenants ?? 0) && x.dues >= 0 && (x.owedTenants ?? 0) >= 0, `${label}: condition, mark, dues and tenant debt sane`);
 		ok((x.applicants ?? []).length <= PROPERTY.letting.maxApplicants && x.rules.length <= PROPERTY.letting.maxRules, `${label}: ≤ 3 applicants, ≤ 3 rules`);
 		ok(x.ledger.length <= PROPERTY.ledgerWeeks, `${label}: the ledger keeps 8 Saturdays`);
-		ok(!(x.use === 'mummy' || x.use === 'family') || (!tenantsOf(x).length && !x.listing), `${label}: Mummy and Uncle Dayo do not share with tenants`);
+		ok(!(x.use === 'mummy' || x.use === 'family') || (!tenantsOf(x).length && !x.listing), `${label}: no tenants while Mummy or Uncle Dayo lives there`);
 		ok(x.use !== 'vacant' || (!tenantsOf(x).length && !x.listing), `${label}: a vacant house has no tenants and no listing`);
 		ok(!res || x.room === null || !p.rooms[x.city], `${label}: T3 a residence keeps no stored finishes`);
 		for (const t of tenantsOf(x)) ok(t.rent > 0 && t.rent <= marketRent(x) * PROPERTY.letting.rentCap && t.mood >= 0 && t.mood <= 100 && t.arrears >= 0, `${label}: tenant ${t.name} rent ≤ market × 1.75, mood 0-100`);

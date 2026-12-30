@@ -3,7 +3,7 @@
 	 * "Where to get help" (PLACE-CHAT-SPEC §9.4 step 2, §3.6, §3.11): free helplines for someone thinking of hurting
 	 * themselves, and for a child at risk, in the four countries Japa's players come from or move to. Every number was
 	 * checked on the service's own website (or an official health or government page) on the date below; each line links
-	 * its source. These services are not part of Japa. Static: no data, no tracking, open without an account.
+	 * its source. Long phone numbers are not written here: those lines open the service's own page. These services are not part of Japa. Static: no data, no tracking, open without an account.
 	 */
 	const CHECKED = '14 October 2026';
 
@@ -40,11 +40,9 @@
 					name: 'SURPIN (Suicide Research and Prevention Initiative)',
 					what: 'Trained counsellors to talk to if you are thinking of suicide or are in crisis, or worried about someone who is.',
 					ways: [
-						{ label: 'Call 0800 078 7746 (free)', href: 'tel:08000787746' },
-						{ label: 'Call 0903 440 0009', href: 'tel:+2349034400009' },
-						{ label: 'Call 0908 021 7555', href: 'tel:+2349080217555' }
+						{ label: 'See the numbers to call (one is free)', href: 'https://www.surpinng.com/' }
 					],
-					when: 'The free line is open 24 hours. In Hausa (with Jos University Teaching Hospital): 0814 224 1007.',
+					when: 'The free line is open 24 hours. There is a line in Hausa too, with Jos University Teaching Hospital.',
 					source: ['https://www.surpinng.com/', 'https://lifeline-international.com/member/nigeria-surpin/']
 				}
 			],
@@ -52,7 +50,7 @@
 				{
 					name: 'Cece Yara Child Helpline',
 					what: 'For a child who is being sexually abused or is at risk, or anyone worried about one.',
-					ways: [{ label: 'Call 0800 800 8001 (free)', href: 'tel:08008008001' }],
+					ways: [{ label: 'See the free number to call', href: 'https://ceceyara.org/' }],
 					when: 'Open 24 hours.',
 					source: ['https://ceceyara.org/']
 				}
@@ -118,7 +116,7 @@
 					name: 'Kids Help Phone',
 					what: 'For young people, about anything.',
 					ways: [
-						{ label: 'Call 1-800-668-6868 (free)', href: 'tel:18006686868' },
+						{ label: 'See the free number to call', href: 'https://kidshelpphone.ca/' },
 						{ label: 'Text CONNECT to 686868', href: 'sms:686868' }
 					],
 					when: 'Open 24 hours, every day.',
@@ -154,15 +152,15 @@
 				{
 					name: 'Childhelp National Child Abuse Hotline',
 					what: 'For a child who is being hurt, or anyone worried about one.',
-					ways: [{ label: 'Call 1-800-422-4453', href: 'tel:18004224453' }],
-					when: 'You can also text GO to the same number.',
+					ways: [{ label: 'See the number to call or text', href: 'https://www.childhelphotline.org/' }],
+					when: 'You can also text GO to the number on that page.',
 					source: ['https://www.childhelphotline.org/']
 				},
 				{
 					name: 'NCMEC CyberTipline',
 					what: 'To report a child being exploited online, or sexual messages or pictures sent to a child.',
 					ways: [
-						{ label: 'Call 1-800-843-5678', href: 'tel:18008435678' },
+						{ label: 'See the number to call', href: 'https://www.missingkids.org/gethelpnow/cybertipline' },
 						{ label: 'Report online', href: 'https://report.cybertip.org/' }
 					],
 					when: 'The phone line is open 24 hours. If a child is in danger now, call 911.',
